@@ -1,0 +1,827 @@
+id,resume
+0,"ID:
+Name: ASHISH MISHRA
+Email: ashish.june17@gmail.com
+Phone: +91-8376091484
+Location: Noida, U.P., India
+DOB:
+Job Title: Generative AI Engineer and Technical Leader
+Experience (in years): 12+ years in software engineering (7 years at Microsoft)
+Previous Companies: Microsoft, Quantum Softech, Digital FoodTalk, Unikove Technologies, Linchpin Technologies
+Last Education: Master of Computer Applications (MCA)
+Other Education: Bachelor of Computer Applications (BCA)
+School Name: JSS Academy of Technical Education, Noida (MCA); TMIMT, Moradabad (BCA)
+Certifications: AZ-204 Microsoft Azure Developer – Cognixia (2023), Azure DevOps Certification – Whizlabs (2022), AWS Certification – Udemy (2021), PMI Certified Product Manager (2020), Generative AI Specialization – Microsoft (2024), Growth Mindset Award – Microsoft
+Skills:
+Generative AI & LLMs: Ollama, Phi3, Llama, GPT, LangChain, Hugging Face, Transformers
+Machine Learning & NLP: PyTorch, RAG, Conversational AI, Vector Databases, Information Retrieval
+Prompt Engineering: Few-shot learning, Chain-of-thought, Agentic AI workflows
+Cloud & DevOps: Microsoft Azure, AWS, Docker, Kubernetes, Terraform, CI/CD Pipelines
+Programming & Databases: Python, JavaScript, iOS, SQL, Sqlite
+Languages:
+Projects:
+Technical Support AI Tool: Built conversational AI handling user issues in real-time with >90% accuracy.
+AI-driven Analytics Pipeline: Automated data processing & reporting system for customer insights."
+1,"ID:
+Name: Nisha Yadav
+Email: er.nishayaduvanshi@gmail.com
+Phone: 7607525989
+Location: India (Lucknow, Chandauli, Varanasi, Bengaluru, IIT Kanpur regions)
+DOB:
+Job Title: Engineer - Product Development and Customer Relation
+Experience (in years): Approx. 1 year 3 months (based on Maven Silicon internship/course duration, current role recently started in Nov 2024)
+Previous Companies: Maven Silicon Training Institute, Bengaluru
+Last Education: Bachelor of Technology (B.Tech) in Electronics and Communication Engineering (8.1 CGPA), Faculty of Engineering and Technology at University of Lucknow (2020-2023)
+Other Education:
+- Diploma in Electronics Engineering (84%), Chandauli Polytechnic Chandauli, UP (2016-2019)
+- 12th (60%), Sunbeam School Mughalsarai, UP (2014-2016)
+- 10th (7.6 CGPA), Navneet Kuwar Public School, Varanasi, UP (2012-2014)
+School Name: University of Lucknow
+Certifications: Physical Design and Verification (Maven Silicon Training Institute), Candence Women in Technology Conference (about VLSI), Big Data (Samsung Innovation Campus), Mahindra Pride Classroom
+Skills:
+- Programming: Python, C/C++, HTML, Perl
+- VLSI: Verilog, Mentor Graphic Questasim, Xlinix -ISE, XILINX-Vivado, Oasys, Aprisa, Calibre (Siemens EDA), Physical Design flow (floor planning, Placement, Routing, Signoff)
+- Software/Tools: PCB Design and Simulation, PSpice, Proteus, Git/Github, AWS, Linux, UNIX, Windows, Photoshop, Video editing, Blogger
+- Concepts: Artificial Intelligence, Lego robotics, Block word code
+Languages:
+Projects:
+- ROUTER 1X3 (VLSI, Maven Silicon Training Institute): A networking device that forwards data packets between computer networks. Involved synthesis and simulation of Register, FIFO, FSM, and Synchronizer modules connected to its top module.
+- DENSITY BASED TRAFFIC CONTROL SYSTEM USING MICROCONTROLLER (B.Tech, Lucknow University): A Microcontroller-based project utilizing Arduino to control traffic based on vehicle density."
+2,"ID:
+Name: Aravind Gunupuru
+Email: aravind15429@gmail.com
+Phone: +91 9494330398
+Location: Vizianagaram, Andhra Pradesh
+DOB:
+Job Title: RTL/FPGA Design Engineer
+Experience (in years): 1 year 9 months
+Previous Companies: Maven Silicon
+Last Education: M.Tech in Electronics and Communication Engineering (Major in Radar & Communication, 7.76 CGPA)
+Other Education:
+School Name: Defence Institute of Advanced Technology-Pune
+Certifications: Advanced training in RTL Design and Verification (Maven Silicon)
+Skills:
+*   **VLSI Domain:**
+    *   **Languages:** Verilog, System Verilog, C (basics), Python (basics)
+    *   **Tools:** Xilinx-Vivado, QuestaSim, ModelSim, Quartus Prime, EDA Playground, Xilinx-System Generator, MATLAB
+    *   **Operating System:** Windows, Linux
+    *   **Protocols:** UART, SPI, APB, AHB, AXI-Stream
+    *   **Verification Methodologies:** Constraint Random Coverage Driven Verification, Assertion Based Verification, UVM
+    *   **Core Skills:** RTL coding (Synthesizable Verilog constructs), FSM based Design, Simulation, Code coverage, Functional coverage, Synthesis, Static Timing Analysis, Fundamentals of CMOS, Assertion based verification (System Verilog Assertions), Digital Electronics, ASIC and FPGA Design Flow, FIFO Depth calculation
+*   **General:** Keen Learner, Excellent Communicator, Team Player, Good analytical skills, Visualization
+Languages: Telugu (mother tongue), English (fluent), Hindi (intermediate-level)
+Projects:
+*   **Li-Fi Networks (Indian Institute of Technology Delhi):** Design and implementation of visual light communication link using FPGA. Involved RTL code for Packet generation, Preamble detection, M-PAM modulation/demodulation, video transmission using FPGA board, UART, ADC and DAC (FMC150), Multiplexing techniques, Parallel Scrambling/Descrambling, Interfacing FPGA with FMC daughter card using SPI, working with DAC3283, ADS62P49 and CDCE72010 modules, contributed to Physical layer (L1). Worked on Zynq Ultrascale+ MPSOC ZCU102, Kintex Ultrascale KCU105, Zedboard, Arty A7-100T, Arty A7-35T.
+*   **Router 1X3 - RTL Design and Verification (Maven Silicon):** Architected block level structure, implemented RTL using Verilog HDL, architected class-based verification environment using System Verilog, verified RTL model using UVM methodology, generated functional and code coverage for sign-off, synthesized the design.
+*   **AHB to APB Bridge Verification (Maven Silicon):** Verified communication between high-performance bus (AHB) and low peripheral bus (APB) with one AHB master and four APB slaves."
+3,"ID: 
+Name: Anupriya Tiwari
+Email: anupriya9127@gmail.com
+Phone: +91-7991473844
+Location: 
+DOB: 
+Job Title: Validation Engineer
+Experience (in years): 6.7 years
+Previous Companies: Capgemini, Foray Software Pvt Ltd, Bibox Bangalore
+Last Education: M.Tech in Electronics and Communication Engineering, GGSIPU (2018)
+Other Education: B.Tech in Electronics and Communication Engineering, UPTU (2013); Higher Secondary, CBSE (2009); Secondary, CBSE (2007)
+School Name: GGSIPU
+Certifications: 
+Skills: EDA Tools (Mentor Graphics, Vivado, ModelSim, Spyglass), Hardware Description Languages (Verilog, System Verilog), Programming & Scripting (C, C++, TCL, Perl, Shell (BASH, SED, AWK)), Protocols (AMBA AXI, AHB, APB, SPI, I2C, UART, DDR, DDR4, DDR3, LPDDR3, QDR2PLUS), Platforms (Windows, Linux), Design & Verification (VLSI design, RTL design, synthesis, constraints development, linting, CDC analysis, parasitic modeling, simulation, SoC validation, IP validation, RTL design verification, FPGA validation, test automation, regression testing, testing frameworks, custom IP modules, functional correctness, embedded system design), FPGA Development (Xilinx Ultrascale/Ultrascale+, Versal, Vivado toolchain), Analytical skills, Problem-solving, Detail-oriented, Self-motivated, Adaptability, Continuous learning, Process improvement
+Languages: 
+Projects: High Bandwidth Memory (HBM) Controller Design, Versal ACAP Integration, UART Protocol Implementation, Automated Regression Testing Framework"
+4,"ID: N/A
+Name: Akshat Kumar Singh
+Email: akshatkumarsingh@outlook.com
+Phone: +918285933711
+Location: Gurgaon
+DOB: N/A
+Job Title: Full Stack Engineer
+Experience (in years): Approximately 11 years (from July 2013 to October 2024)
+Previous Companies: Ripik.AI, Junglee Games, Tapzo (Acquired by Amazon), Placelyrics
+Last Education: Computer Engineering, B.E, University of Pune, 2014
+Other Education: N/A
+School Name: University of Pune
+Certifications: N/A (Awards listed: Invited To Compete Regional Round Of Asia Pacific, ACM ICPC (2011-2014); Invited To Compete At PUNE IT IDOL FINALS, COEP, PUNE)
+Skills:
+*   **Front End Technologies:** HTML5, CSS3, Javascript, ReactJS, JQuery, Canvas
+*   **Server Side technologies:** JAVA, Spring Boot, ElasticSearch, MongoDB, SQL, Kafka, Kubernetes, Microservices, OSGi Framework
+*   **Android Technologies:** JAVA, XML, Jetpack, Firebase, AWS SDK, Retrofit, Volley
+*   **iOS technologies:** Swift, Xcode
+*   **Other:** Dart, StageXL, Polymer JS, Bootstrap 3, Ajax, Google Maps V3 API, WebSocket
+Languages: English, Hindi (inferred from project)
+Projects:
+*   **Fatafat Samachar App (Owner):** One of the most popular Hindi News App on Android, 2 Million+ Installs. Technologies: JAVA, XML, Firebase, Retrofit, Volley.
+*   **IndiaChat App (Owner):** Indian social network app, 5 Lacs+ Installs. Technologies: AWS SDK, Firebase Cloud Functions, CloudFront.
+*   **Maps App on Windows 8+ (Owner):** Most popular client application for Google Maps on Windows 8, More than 1.6 million unique downloads. Technologies: HTML5, CSS3, Javascript, Google Maps V3 API."
+5,"ID:
+Name: Ayushi Tripathi
+Email: tripathiayushi638@gmail.com
+Phone: +91 8573899893
+Location: Gurugram, Haryana
+DOB:
+Job Title: Senior RTL Design Enginner
+Experience (in years): 1 year 10 months (July 2022 – Present)
+Previous Companies: Logic Fruit technologies
+Last Education: B.Tech in Electrical Engineering, Bundelkhand Institute of Engineering and Technology, 2019 - 2022, 9.23/10 CGPA
+Other Education:
+* Diploma in Electrical Engineering, Government Polytechnic Kanpur, 2015 - 2018, 83.03/100
+* Intermediate (12th, UP Board), S.K. INTER COLLEGE, Ait (jalaun), 2014 - 2015, 92.20/100
+School Name: Bundelkhand Institute of Engineering and Technology
+Certifications:
+* Certification in AMD Adaptive Computing Partner Program
+* Engineering Trainee Under PGCIL
+* Engineering Trainee at Vardhan Consulting Engineers Solar PV Designing and Simulation (May 2020 - July 2020)
+Skills:
+* RTL Design and Verification: VHDL/Verilog, Python, Shell Scripting, FPGA Design flow, RTL Synthesis and Optimisations, Questasim
+* Verification and Testing: Functional test planning, compliance test suite development, debugging and analysis
+* Automation: Regression testing and verification using Python and Shell scripts
+* Protocol Expertise: CXL 2.0/CXL 3.0 (CXL Cache for Cache Coherency and CXL Mem for Memory Expander)
+* Other Protocols: PCIE Gen5/Gen6, I2C, USB, AXI/AHB Protocols
+* Project Management: JIRA, Git Version Control, Confluence
+Languages:
+Projects:
+* Modelling & Simulation of MPPT Techniques of PV systems (Final Semester Project, BIET Jhansi, Feb 2022 – April 2022) - Uses literature available algorithms to compare with the proposed algorithm."
+6,"ID:
+Name: Nirav Kumar
+Email: kumarnirav@yahoo.com
+Phone: +91-9886493790
+Location: Bangalore, India
+DOB:
+Job Title: Head of AI and Engineering (Current)
+Experience (in years): 25+ years
+Previous Companies: Navatech.ai, [24]7.ai, Halodoc, Oracle, Walmart Labs, NetApp
+Last Education: MBA (Master of Business Administration)-PGSEM (Post Graduate Diploma in Software Enterprise Management) from Indian Institute of Management Bangalore, 2013
+Other Education: B.E (Bachelor of Eng.) in Telecommunication Engineering from Bangalore University – RV College of Engineering, 1993 - 1997
+School Name: Indian Institute of Management Bangalore, Bangalore University – RV College of Engineering
+Certifications: PMP (Project Management Professional) from PMI (Project Management Institute), USA, 2007 (PMP Number 497093)
+Skills:
+*   Data Science: Generative AI, Conversational AI, RAG, LLM, Natural Language Processing-NLP, Deep/Machine Learning Algorithms, Anomaly detection, Clustering, Classification, TensorFlow
+*   Big Data: Spark, Kafka, Elastic Search, Hadoop, HDFS, HBase, Collibra, Talend, Hive, MongoDB, Cassandra, Redshift, Airflow
+*   BI Visualisation: Tableau, Looker, Domo, ThoughtSpot, Metabase
+*   Database: Oracle, Teradata, Postgres, MySQL, NoSQL
+*   Web/Backend: HTML5, JavaScript, AngularJS, ReactJS, NodeJS, JSON, XML, REST API, Google Analytics, Firebase, Microservices
+*   DevOps: CI/CD, Jenkins, Terraform, Ansible, SAST, Containerisation (Docker/Kubernetes)
+*   Cloud: AWS, GCP, Azure
+*   Development: Python, R, Java, Golang, C++, C
+*   Methodology: Agile– Jira, Rally, Waterfall – Clarity
+Languages: Hindi, English
+Projects:
+*   Development of Data Engineering pipeline for Batch and Realtime processing using AWS (Redshift, Airflow, Glue).
+*   Unified Data Processing system in GCP: Engineered a real-time processing pipeline for event-driven architecture.
+*   Development of Data Lake for Batch Processing: Utilized S3, EMR, Hudi, Hive and Spark.
+*   AI/ML Platform Development: Developed a scalable AI/ML platform using Kubeflow.
+*   Development of next generation of single source of truth of data in form of Data Lake (HDFS, Hive, Spark).
+*   Development of Hadoop based big data platform for NetApp’s Call home functionality (Auto Support) and dashboard/reporting application.
+*   Conversational AI for Health and Safety: Developed an AI Chatbot (nAI) for Enterprise Health and safety management.
+*   Designed and implemented Agentic AI workflows for doc generation using AutoGen.
+*   Implemented Retrieval-Augmented Generation (RAG) to search and generate specific content.
+*   ICD-10 (Disease Diagnostic code) Prediction Model: Built a disease diagnostic AI model based on doctor and patient chat data.
+*   Recommendation model for upselling: Developed an AI-driven recommendation system for suggesting upsell items.
+*   Development of Linear regression engine for predicting Volume of sales based on price of items for Digital Merchant.
+*   Patent: Mainframe data flow optimization for data integration U.S. Application. No.:16/001,320."
+7,"ID:
+Name: Divij Jain
+Email: divijjain00@gmail.com
+Phone: 9953731179
+Location: Palam Vihar, Gurgaon, Haryana 122017
+DOB:
+Job Title: RTL Design Engineer (previously); R&D FPGA Design Engineer (starting Sept 2024)
+Experience (in years): 1.25 years (as of Sept 2024, excluding future role)
+Previous Companies:
+- Nippon Data Systems Ltd. (Keysight Technologies) (starting Sept 2024)
+- Optimized Solutions Limited (June 2023 - September 2024)
+Last Education: B.Tech in Electronics & Communication Engineering
+Other Education:
+- 12th Grade (Non-Medical)
+- 10th Grade
+School Name:
+- University Institute of Engineering & Technology (UIET), MDU (B.Tech: 2018-2022, CGPA: 8.49)
+- D.A.V Public School, Sec 14, Gurgaon (12th Grade: 2017-2018, 83%; 10th Grade: 2015-2016, CGPA: 8.2)
+Certifications: Advanced VLSI Design and Verification (Maven Silicon, May 2022-May 2023)
+Skills:
+- **Proficient Skills:** MS Office, Python, Presentation, Communication, Critical Thinking, Basics of C Programming
+- **HDL/HVL:** VHDL, Verilog, System Verilog
+- **Protocols:** AXI, AHB, UART, I2C, SPI, SENT, I2S, ARINC-429, MIL-STD-1553
+- **EDA Tools:** Mentor Graphics (Quartus, Questasim), Xilinx (ISE, Vivado)
+- **Domain:** ASIC/FPGA front-end Design and Verification
+- **Programming Languages:** C (Datatype, Array, Pointers, Memory Allocation, List, Queues and stacks, Data structure, Functions)
+- **Operating System:** Linux
+- **Core VLSI Skills:** RTL Coding (Synthesizable constructs of VHDL), FSM based design, Simulation, Code Coverage, Functional Coverage, Synthesis, Developing Modular Code (VHDL for ADC, DAC, PID), Board Bringup & Validation, Debugging, Root Cause Analysis (RCA), Testing on board, Defining architecture in VHDL/HDL, Implementation with Xilinx & Intel FPGAs (Ultrascale Zynq series, Agilex series, Intel SOC DE10 Nano), MATLAB (HDL generator), Simulink, draw.io.
+- **Hardware Components:** DAC 2932, ADC (LTC 231414, AD9653), DC590 board, RS232 UART, SPI flash, HPS DDR4, Ethernet 10G/1G, JTAG, Arduino Uno.
+Languages: None specified (human languages)
+Projects:
+- **Protocol Development and Enhancement:** SENT, SPI, I2C, I2S, ARINC-429, MIL-STD-1553 Protocols (Bug fixing, optimization, integration with Hawk, Monarch, Coyote scopes)
+- **QUADS Project:** AZURE, Digitizer, and Midnight Modules Integration with FPGA (Module functionality analysis, seamless communication, optimal performance)
+- **DAC 2932 & ADC (LTC 231414, AD9653):** Debugging, Board Bring-up with DC590, Validation, Modular code, SPI Protocol (on Xilinx Ultrascale zynq series, Intel Agilex series, Intel SOC DE10 Nano)
+- **Designing PID controller:** Understanding PID, code design, transfer function calculation, graph plotting (MATLAB), HDL generator (MATLAB & Simulink), design flow (draw.io)
+- **Router 3X1:** HDL: Verilog; HVL: SystemVerilog; EDA Tools: Questasim and ISE (Routes 8-bit data packets to 3 output channels)
+- **Verification of MOD-12 loadable Up-Down Counter:** Designed and verified functionality using System Verilog dynamic TB
+- **Door Lock System using Arduino Uno:** Digital door lock design with Arduino Uno, keypad, LCD display for security access."
+8,"ID:
+Name: Biswajit Kumar Singh
+Email: biswajitkumarsingh222@gmail.com
+Phone: 8133962194
+Location: Delhi, India
+DOB: 10th March 1998
+Job Title: Digital Signal Processing Engineer
+Experience (in years): 4+ years
+Previous Companies: WESEE (MoD), Bharat Secure Aero
+Last Education: B. Tech, Central Institute of Technology, Kokrajhar Assam, Gauhati University, 2020, 7.8 CGPA
+Other Education:
+*   12th, Government Higher Secondary School Bordumsa, Arunachal Pradesh, CBSE, 2016, 60.80%
+*   10th, Government Secondary School Gidding, Arunachal Pradesh, CBSE, 2014, 8.4 CGPA
+School Name:
+*   Central Institute of Technology, Kokrajhar Assam
+*   Government Higher Secondary School Bordumsa, Arunachal Pradesh
+*   Government Secondary School Gidding, Arunachal Pradesh
+Certifications: Customized Xilinx training program by Sandeepani School of Embedded system Design
+Skills:
+*   **Software Tools**: Matlab, Simulink, Xilinx ISE, Vivado, GNU Radio, Vitis, Xilinx System Generator
+*   **Hardware Tools**: SDR’s of aircraft and ship, SDR (USRP X310), Arduino, Spectrum analyzer, VNA (Vector Network analyzer), Oscilloscope, Function Generator, RF Card FMCOMMS5 (AD9361)
+*   **Programming Languages**: Verilog HDL, Matlab Scripting
+*   **FPGA Boards Used**: ZCU104, ZedBoard, Zynq ZC706
+*   **Soft Skills**: Communication, Problem solving, Self-management, Confidence, Research and Planning (Identifying Problems, Gathering Information, Developing Evaluations, Calculating Results)
+*   **Other Skills**: Hands-on experience flying DJI Phantom and Mavic drones
+Languages:
+*   Hindi (Read, Write, Speak)
+*   English (Read, Write, Speak)
+*   Assamese (Speak)
+*   Bhojpuri (Speak)
+Projects:
+*   **WESEE (MoD) - Junior System Integration Engineer (November 2022 – Present)**:
+    *   Testing and trial of Buran Waveform.
+    *   Upgradation of Data Waveform (Physical Layer): Simulation in Matlab Simulink and system generator, Upgradation from Xilinx ISE to Vivado/Vitis, Physical layer IP generation in Xilinx system generator, Integration of IP of physical layer subsystem in Vivado and bitstream generation.
+    *   Porting of Waveform on Virtex6 based SDR (Tools: Matlab 2010, Xilinx ISE 12 and 13.1).
+    *   Porting of Waveform on Zynq Ultrascal+ MPSoC based SDR (Tools: Matlab 2019a, Vivado 2019.1, Vitis 2019.1, Xilinx system generator).
+    *   Porting of Waveform on Zynq Ultrascal+ RFSoC based SDR (Tools: Matlab 2019b, Vivado 2020.2, Vitis 2020.2, Xilinx system generator, Spectrum Analyzer, Vector signal generator).
+*   **Bharat Secure Aero - Executive Embedded Developer (March 2021 - November 2022)**:
+    *   UAV/Drone Detection and Jamming: Testing and deployment of drone jammer, testing of various parameters (VSWR, Impedance testing etc.), VSWR and impedance testing of Omni and directional antennas (Yagi Uda, helical, sectorial).
+    *   Mobile Phone Jammer: Tested deploy sectorial antenna and cell phone jammer, deep research on factors affecting jammer range, testing on deployment site to achieve best result.
+*   **Final Year Project**: RTL simulation of digital filter (VLSI).
+*   **Internship - IIEST SHIBPUR**: Worked on human exoskeleton project.
+*   **Internship - NTPC**: Training at NTPC Bongaigaon, understood electricity generation process.
+*   **Internship - Telecommunication Engineering Centre**: Internship at Ministry of Communications & IT Government of India."
+9,"ID:
+Name: Anubhav Mahna
+Email: anubhavmahna@gmail.com
+Phone: +91-9873397417
+Location: Sec-23rd / H 96, Raj Nagar Ghaziabad (U.P), India
+DOB:
+Job Title: Senior Sales Manager
+Experience (in years): 18
+Previous Companies:
+*   **GALAXY ONLINE POWER SYSTEM PVT Ltd (UPS & SERVO STABILIZER SYSTEM Manufacture):** Senior Sales Manager (April 2023 – Till Date). Responsible for driving revenue for UPS & Stabilizer, leading growth in 500 KVA & 300 KVA product categories, establishing presence in strategic segments (Builders, Hotels, Banks, Educations), setting up a channel network (20+ System Integrators) and strategic tie-ups with PMC for Targeting Govt Segment. Established ""Galaxy"" brand across Corporate, Govt and Institutes. Exceeded Annual Individual target of INR 5 Crores. Participated in business reviews, managed follow-ups, maintained MIS records, ensured timely payment collection. Strong interface between end customers, operation team, and senior leadership.
+*   **FABCON INDIA PVT Ltd (SNACK PROCESSING AND PACKAGING SYSTEM Manufacture):** Sales Manager (March 2022 – April 2023). Handled manufacturing machines for Snack food processing and packaging line systems, specializing in complete automatic processing lines. Worked with Top Snack Manufacture & OEM Companies in Food & FMCG segment (Haldiram’s, PepsiCo, ITC, Kellogg’s, Perfetti, Bikano). Responsibilities included CRM Handling, Direct Calling for lead generation, Sales Team Coordination, Dealing with existing customers, Product Demonstration, Business Revenue, Quotations Follow-ups, Payments and Orders, Daily reporting. Met sales targets and maximized revenue growth.
+*   **RECO MACHINE CO. (Magnetic Particle Inspection I.e. Magnaflex):** Sales Manager (August 2019 – February 2022). Managed sales for Magnetic Particle Inspection Machines (MAGNAFLEX) providing physical checks and functional testing for raw material to finished products as per International standards for Auto Mobile companies in Delhi-Ncr. Products handled included Florescent powder, Carrier oil, Ultra Violet LED light, ASTM checking tools, Centrifuge tube, De-Magnetizer (tunnel/trolley type), and Automatic features like Auto Clamp-De clamp, Auto Spray, Auto Magnetize, Gauss meter. Responsibilities included Client Handling, Product Explanation and Marketing, Lead Generation, Handling existing clients, Product Demonstration, Business Revenue, Sales Team Coordination. Met sales targets, participated in team meetings, maximized revenue growth.
+*   **Auric Solutions Pvt Ltd:** Manager Sales (April 2015 – July 2018). Senior Sales Manager for an IT System Integration Company. Experienced IT Sales Professional with 10 years' experience in IT Infrastructure and IT project outsourcing. Identified opportunities through IT business development, developed marketing campaigns, strategies, and solutions that generated 8 Figure Revenue Growth. Skilled negotiator and strategist, built relationships with high-level personnel, closed large sales with clients like Antara Group, SRS Group, Shristi Group, Hospitality Industries (Marriott, Taj, Starwood), and MNC companies. Experience in selling communications, IT hardware, voice applications, broadband connections, microchips, network applications, services, data, software, and cloud-based technologies. Met sales targets, provided technical specifications, attended industry events, participated in team meetings.
+*   **AL WATAN GROUP - Abu Dhabi, AE:** Sales Manager (October 2013 – March 2015). Offered IT clients a complete package including commissioning of subcontracts, supply of components, cabling, installation & commissioning. Specialized in Structured Cabling Systems (Cat5, Cat6, Cat7, and Fiber Optic cables) with experience in the Oil & Gas Sector. Responsibilities included prospecting for new clients, planning approaches and pitches, building relationships, presenting new products/services, forecasting sales targets, tracking activity, and identifying opportunities for campaigns, products, and distribution channels.
+*   **FCS Computer System Pte Ltd:** Sales Manager (July 2010 – August 2013). Managed sales with high impact presentations, team building leadership, client fulfillment, integrated sales and marketing plans, product line development. Generated 7-8 Figure Revenue Growth, managed all core business functions. Products handled included Win Suite, Win Voice, PMS, POS, E-Connect for major hotel groups (Taj, Oberoi's, Starwood, Hilton, Radisson, Shangri-La- India). Reported directly to the Country Head. Attended seminars and training in Thailand, gaining international business exposure.
+*   **Shangri-La Hotel - Delhi, Delhi:** Asst. Sales Manager (June 2005 – June 2010). Hotel Room Sales Manager responsible for developing and implementing total sales and marketing efforts for hotels, including securing new accounts, maintaining existing accounts, and executing sales and marketing strategies to maximize profitability and customer satisfaction. Possessed hospitality industry experience in sales, planning, customer service, management, operations, development, and training. Demonstrated strong interpersonal communication skills, ability to maintain client relationships, detail-oriented, and capable of planning, prioritizing, and executing projects. Proven ability to maintain sales and revenue by generating repeat and new business, and maximizing revenue growth.
+Last Education: Bachelor in Computer Application (BCA)
+Other Education: CBSE in Commerce Stream
+School Name: IGNOU - Delhi, Delhi (BCA), Ghaziabad Public School - Ghaziabad, Uttar Pradesh (CBSE)
+Certifications:
+Skills: Sales & Business Development, Account Management, Channel Sales, Government Sales, Corporate Sales, IT Sales, IT Infrastructure, IT Project Outsourcing, Hospitality Sales, Hotel Room Sales, Product Sales (UPS, Servo Stabilizers, Snack Processing & Packaging Systems, Magnetic Particle Inspection Machines, IT Hardware/Software/Services, Structured Cabling), Lead Generation, Prospecting, Client Handling, Product Demonstration, Customer Relationship Management (CRM), Sales Forecasting, Revenue Growth, Market Penetration, Strategic Planning, Negotiation, Sales Team Coordination, Marketing Campaigns, Product Explanation, MIS Reporting, Payment Collection, Business Reviews.
+Software Skills: MS-Office (Excel, Word, PowerPoint), Microsoft Windows (95, 98).
+Languages:
+Projects:"
+10,"ID: N/A
+Name: Hemant Gupta
+Email: hemantguptadevops@gmail.com
+Phone: +91-9599515306
+Location: New Delhi, India
+DOB: N/A
+Job Title: Lead Engineer | DevOps Architect | Cloud Infrastructure Specialist
+Experience (in years): 11+
+Previous Companies:
+*   Airtel International LLP (May 2021- April 2022)
+*   Adidas India Pvt. Limited (Jan 2021 – May 2021)
+*   One Mobikwik Systems Pvt. Ltd. & Zaakpay (Nov 2018 – Jan 2021)
+*   Sentieo India Pvt. Ltd. (July 2017 – Nov 2018)
+*   NEARBUY (Parent Company-Groupon) (Jan 2016 – July 2017)
+*   Amdocs Development Centre India (Feb 2014 – Jan 2016)
+*   Wizpert (Freelance Consultant) (August 2012 - Feb 2014)
+Last Education: B.Tech (Information Technology), Guru Gobind Singh Indraprastha University (2009-2013), 8.1 GPA / 81%
+Other Education:
+*   Higher Secondary Certificate, Andhra Education Society Senior Secondary School (2008-2009), 86%
+*   Senior Secondary Certificate, Andhra Education Society Senior Secondary School (2006-2007), 80%
+School Name: Guru Gobind Singh Indraprastha University
+Certifications:
+*   HashiCorp: Terraform Associate (2023)
+*   CKAD: Certified Kubernetes Application Developer (2022)
+*   CKA: Certified Kubernetes Administrator (2022)
+*   AWS Certified: Solutions Architect – Associate (2018)
+Skills: AWS Web Services, Azure, Docker, Kubernetes, EKS, AKS, MySQL, PostgreSQL, MongoDB, Redis, Elasticsearch, RabbitMQ, Terraform, Cloudformation, Ansible, Chef, Jenkins, Prometheus, Grafana, ELK (Elasticsearch, Logstash, Kibana), Opsgenie, Dynatrace, Python, Bash, Django, Agile, Scrum, Leadership, Business Strategy, Team handling, Minio HA, Kafka, Nginx, HA-proxy, Consul HA, Flux, Git, CI/CD, New Relic, Elastic APM, ovirt-engine, AWS EC2, S3, Route53, VPC, AWS ECS, AWS OpsWorks, TWS, JBoss, WebSphere Server, WebLogic, JavaScript, HTML, JSP, C, C++, Apache, Swagger UI, Postman.
+Languages: Python, Bash, Django, Java, C, C++, JavaScript, HTML, JSP (Programming Languages)
+Projects:
+*   Led seamless transition from incumbent vendors to in-house teams for Kubernetes platforms, acting as Delivery Manager.
+*   Drove Managed Services projects from inception, contributing to RFP proposals valued over $10 million.
+*   Designed and implemented Minio HA, RabbitMQ HA, and Consul HA across server and Kubernetes environments with integrated monitoring.
+*   Led Thanos Proof-of-Concept for a global view of metrics and implemented Kafkadrop UI for Kafka management.
+*   Led DC-DR Proof-of-Concept for production, utilizing Flux and Git as a single source of truth.
+*   Developed a Django Python Release Framework to automate CI/CD and a Django Python DB Query Dashboard.
+*   Migrated the ETK stack (Elasticsearch, Td-agent, Kibana) from version 2.x to 6.x, including data and dashboard development.
+*   Designed and implemented comprehensive end-to-end environment for VPC setups using CloudFormation and various AWS services, reducing AWS costs by nearly 50%.
+*   Developed Python scripts for Elasticsearch backup/restoration, index monitoring, and automated snapshot/AMI creation.
+*   Engineered an end-to-end solution for launching AWS Spot Instances in testing and production, with failover to on-demand instances, using CloudFormation, Python, AWS CLI, and Auto Scaling.
+*   Configured a high-availability ELK stack for centralized log analysis on AWS EC2 Container Service (ECS) and developed a UI tool for its management.
+*   Achieved a 70% reduction in monthly costs by deploying applications on Docker at NEARBUY.
+*   Provided freelance consulting on logic and programming challenges in C, C++, and Java for developers and M.Tech students."
+11,"ID:
+Name: ASHISH MISHRA
+Email: ashish.june17@gmail.com
+Phone: +91-8376091484
+Location: Noida, U.P., India
+DOB:
+Gender:
+Job Title: Generative AI Engineer and Technical Leader
+Experience (in years): 12+ years in software engineering (7 years at Microsoft)
+Previous Companies: Microsoft (Oct 2018 – Present), Quantum Softech (Jan 2018 – Oct 2018), Digital FoodTalk (Jan 2015 – Jan 2018), Unikove Technologies (Jun 2014 – Jan 2015), Linchpin Technologies (Jan 2013 – Jun 2014)
+Last Education: Master of Computer Applications (MCA) – JSS Academy of Technical Education, Noida (2010–2013)
+Other Education: Bachelor of Computer Applications (BCA) – TMIMT, Moradabad (2007–2010)
+School Name: JSS Academy of Technical Education, Noida; TMIMT, Moradabad
+Certifications: AZ-204 Microsoft Azure Developer – Cognixia (2023), Azure DevOps Certification – Whizlabs (2022), AWS Certification – Udemy (2021), PMI Certified Product Manager (2020), Generative AI Specialization – Microsoft (2024), Growth Mindset Award – Microsoft
+Skills: Generative AI, LLMs, Machine Learning, NLP, RAG, Conversational AI, Vector Databases, Information Retrieval, Prompt Engineering (Few-shot learning, Chain-of-thought, Agentic AI workflows), Cloud, DevOps, CI/CD Pipelines, Agile practices
+Languages: Python, JavaScript, iOS, SQL, Sqlite
+Projects: Technical Support AI Tool (conversational AI handling user issues in real-time with >90% accuracy), AI-driven Analytics Pipeline (automated data processing & reporting system for customer insights)
+Domain Expertise: Generative AI, LLMs, Software Engineering, AI-powered solutions, Cloud-native DevOps, Technical Support Platforms, Web & Mobile Development, Automation
+Tools: Ollama, Phi3, Llama, GPT, LangChain, Hugging Face, Transformers, PyTorch, Microsoft Azure, AWS, Docker, Kubernetes, Terraform, Azure DevOps
+Soft Skills: Technical Leadership, Team Leadership, Problem Solving (high-impact customer issues), Reliability Assurance, Automation, Customer Experience Enhancement, Business Efficiency Improvement"
+12,"ID:
+Name: NISHA YADAV
+Email: er.nishayaduvanshi@gmail.com
+Phone: 7607525989
+Location: IIT Kanpur, Bengaluru, Lucknow UP, Chandauli UP, Mughalsarai UP, Varanasi UP (based on experience and education)
+DOB:
+Gender:
+Job Title: Engineer - Product Development and Customer Relation (Likhotronics Tech Pvt Ltd, starting Nov 2024); VLSI Intern/Course (Maven Silicon Training Institute)
+Experience (in years): Approximately 1 year 3 months (VLSI Intern role); (Current role at Likhotronics Tech Pvt Ltd is listed to start Nov 2024)
+Previous Companies: MAVEN SILICON TRAINING INSTITUTE, BENGALURU
+Last Education: Bachelor of Technology (B.Tech) in Electronics and Communication Engineering, University of Lucknow, Lucknow UP (2020 – 2023), 8.1 CGPA
+Other Education:
+*   Diploma in Electronics Engineering, Chandauli Polytechnic Chandauli, UP (2016-2019), 84 percent
+*   12th, Sunbeam School Mughalsarai, UP (2014-2016), 60 percent
+*   10th, Navneet Kuwar Public School, Varanasi, UP (2012-2014), 7.6 CGPA
+School Name: University of Lucknow; Chandauli Polytechnic; Sunbeam School Mughalsarai; Navneet Kuwar Public School
+Certifications:
+*   PHYSICAL DESIGN AND VERIFICATION (Maven Silicon Training Institute)
+*   CADENCE WOMEN IN TECHNOLOGY CONFERENCE (Technology Conference about VLSI)
+*   Big Data (SAMSUNG INNOVATION CAMPUS)
+*   Mahindra Pride Classroom
+Skills:
+*   Programming: Python, C/C++, HTML, Perl
+*   VLSI: HDL (Verilog), Physical Design flow (floor planning, Placement, Routing, Signoff)
+*   EDA Tools: Mentor Graphic Questasim, Xilinx -ISE, XILINX-Vivado, Oasys, Aprisa, Calibre (Siemens EDA)
+*   Circuit Design: Digital and Analog Circuits
+*   Robotics: Lego robotics (Python, Block word code)
+*   Web Development: Blogger
+*   Software: Photoshop, Video editing, PSpice, Proteus
+*   Version Control: Git/Github
+*   Cloud: AWS
+*   Operating Systems: Linux, UNIX, Windows
+*   Concepts: Artificial Intelligence, MTS, MSS, ETS, SCADA, Traction Rolling Stock
+Languages: English (implied)
+Projects:
+*   ROUTER 1X3 (VLSI Project at Maven Silicon Training Institute): Involved transferring data packages between computer networks, utilizing Register, FIFO, FSM, and Synchronizer, which were synthesized, simulated, and connected to its top module.
+*   DENSITY BASED TRAFFIC CONTROL SYSTEM USING MICROCONTROLLER (B.Tech Project at Lucknow University): Developed a microcontroller-based system with Arduino to control traffic based on vehicle density.
+Domain Expertise: VLSI (Physical Design, Verification), Electronics and Communication Engineering, Robotics, Web Development, Microcontroller-based Systems.
+Tools: C/C++, Python, Block word code, HTML, Photoshop, Mentor Graphic Questasim, Xilinx -ISE, XILINX-Vivado, Oasys, Aprisa, Calibre (Siemens EDA), Blogger, Git/Github, AWS, Linux, UNIX, Windows, Perl, PSpice, Proteus, Arduino.
+Soft Skills: Product Development, Customer Relation, Analysis, Execution."
+13,"ID:
+Name: Aravind Gunupuru
+Email: aravind15429@gmail.com
+Phone: +91 9494330398
+Location: Vizianagaram, Andhra Pradesh
+DOB:
+Gender:
+Job Title: RTL/FPGA Design Engineer
+Experience (in years): 1 year 11 months (as of May 2024)
+Previous Companies: Indian Institute of Technology Delhi (Client-CDOT), Maven Silicon
+Last Education: M.Tech in Electronics and Communication Engineering (Major in Radar & Communication)
+Other Education:
+School Name: Defence Institute of Advanced Technology-Pune
+Certifications:
+Skills:
+  - RTL Design (Verilog, Synthesizable constructs, FSM based)
+  - FPGA Prototyping
+  - Digital Logic Design
+  - Simulation & Debugging
+  - Verification (System Verilog, UVM, Constraint Random Coverage Driven Verification, Assertion Based Verification/SVA)
+  - Code & Functional Coverage
+  - Synthesis
+  - Static Timing Analysis
+  - Fundamentals of CMOS
+  - ASIC and FPGA Design Flow
+  - FIFO Depth Calculation
+  - Protocols: UART, SPI, APB, AHB, AXI-Stream
+  - Programming: Verilog, System Verilog, basics of C, basics of Python
+Languages: Telugu (mother tongue), English (fluent), Hindi (intermediate-level)
+Projects:
+  - Li-Fi Networks (RTL/FPGA Design Engineer, IIT Delhi): Design and implementation of visual light communication link using FPGA. Involved RTL code for Packet generation, preamble detection, M-PAM modulation/demodulation for video transmission, multiplexing techniques, Parallel Scrambling/Descrambling, interfacing FPGA with FMC daughter card (SPI), working with DAC3283, ADS62P49, CDCE72010 modules, contributed to Physical layer (L1) development.
+  - Router 1X3 - RTL Design and Verification (Advanced Design & Verification Trainee, Maven Silicon): Architected block-level structure, implemented RTL (Verilog HDL), architected class-based verification environment (System Verilog), verified RTL (UVM tb), generated functional/code coverage, synthesized design.
+  - AHB to APB Bridge Verification (Advanced Design & Verification Trainee, Maven Silicon): Verified communication between AHB master and 4 APB slaves.
+Domain Expertise: VLSI, RTL Design, FPGA Design, Digital Logic, Verification, Radar & Communication, Li-Fi Networks (Physical Layer L1).
+Tools: Xilinx-Vivado, QuestaSim, ModelSim, Quartus Prime, EDA Playground, Xilinx-System Generator, MATLAB, FPGA Boards (Zynq Ultrascale+ MPSOC ZCU102, Kintex Ultrascale KCU105, Zedboard, Arty A7-100T, Arty A7-35T), Digital Oscilloscope, Function Generator, FMC150 (ADC/DAC), DAC3283, ADS62P49, CDCE72010, Windows, Linux.
+Soft Skills: Keen Learner, Excellent Communicator, Team Player, Good analytical skills, Visualization, Adaptable, Works well under pressure."
+14,"ID:
+Name: Anupriya Tiwari
+Email: anupriya9127@gmail.com
+Phone: +91-7991473844
+Location:
+DOB:
+Gender:
+Job Title: Validation Engineer (Objective) / RTL Design Engineer
+Experience (in years): ~7 years (Professional: 6 years, 11 months)
+Previous Companies:
+*   Capgemini – RTL Design Engineer (June 2022 – March 2025)
+*   Foray Software Pvt Ltd – Validation Engineer (February 2019 – April 2022)
+*   Bibox Bangalore – Project Mentor (July 2017 – April 2018)
+Last Education: M.Tech in Electronics and Communication Engineering – GGSIPU, 2018
+Other Education:
+*   B.Tech in Electronics and Communication Engineering – UPTU, 2013
+*   Higher Secondary – CBSE, 2009
+*   Secondary – CBSE, 2007
+School Name: GGSIPU, UPTU, CBSE
+Certifications:
+Skills:
+*   EDA Tools: Mentor Graphics, Vivado, ModelSim, Spyglass
+*   Hardware Description Languages: Verilog, System Verilog
+*   Programming & Scripting: C, C++, TCL, Perl, Shell (BASH, SED, AWK)
+*   Protocols: AMBA AXI, AHB, APB, SPI, I2C, UART, DDR4, DDR3, LPDDR3, QDR2PLUS
+*   Platforms: Windows, Linux
+*   Design & Verification: RTL design, synthesis, constraints development, linting, CDC analysis, parasitic modeling, simulation, SoC validation, IP validation, RTL design verification, FPGA validation, regression testing, creating testing frameworks, functional correctness
+*   FPGA Development: Xilinx Ultrascale/Ultrascale+, Versal, Vivado toolchain
+Languages:
+Projects:
+*   High Bandwidth Memory (HBM) Controller Design: Developed a high-performance HBM controller using Verilog optimized for Xilinx Ultrascale architecture, targeting low power and high-speed data transfer.
+*   Versal ACAP Integration: Integrated custom IP modules into Xilinx Versal ACAP to enhance computing applications, utilizing SystemVerilog for functional verification.
+*   UART Protocol Implementation: Designed and verified UART communication modules for embedded systems, ensuring reliable data transmission with robust error correction and detection mechanisms.
+*   Automated Regression Testing Framework: Created an automated regression testing framework using TCL and Shell scripting to streamline continuous integration, reduce manual errors, and increase productivity.
+Domain Expertise: VLSI design, verification, validation processes, SoC/IP validation, test automation, FPGA design, semiconductor technologies, digital systems, embedded system designs.
+Tools: Mentor Graphics, Vivado, ModelSim, Spyglass, Xilinx Ultrascale/Ultrascale+ devices, Versal devices, Vivado toolchain, TCL, Perl, Shell (BASH, SED, AWK), Industry-standard verification tools.
+Soft Skills: Results-driven, detail-oriented, strong analytical skills, problem-solving skills, keen eye for detail, self-motivated, quick to adapt to new technologies, passionate about continuous learning, process improvement, collaboration, mentorship."
+15,"ID:
+Name: Akshat Kumar Singh
+Email: akshatkumarsingh@outlook.com
+Phone: +918285933711
+Location: Gurgaon
+DOB:
+Gender:
+Job Title: Full Stack Engineer
+Experience (in years): Approximately 10 years, 2 months (professional experience up to October 2024 start of Engineering Manager role)
+Previous Companies:
+*   Engineering Manager, Ripik.AI (October 2024 – present, Noida) - Leads cross-functional team, introduced code review, spearheaded migration of legacy systems to modern architectures.
+*   Senior Software Engineer, Junglee Games (February 2017 – present, Gurgaon) - Orchestrated architecture and development of Junglee Rummy Android App/IPA (50M+ installations) using Native wrapper and Webview. Engineered Mobile Client architecture with HTML5, CSS3, Javascript & ReactJS (Single Page Application via Iframes, WebSocket integration). Developed server-side solutions with OSGi Framework and Spring Boot microservices for login/signup, user device fingerprinting, rummy challenger, tournaments, game servers.
+*   Software Engineer, Junglee Games (July 2015 – February 2017, Gurgaon) - Contributed to HTML5 Junglee Rummy gaming client (canvas, stageXL, Dart). Created Junglee Rummy mobile website with ReactJS and AngularJS.
+*   Software Developer, Tapzo (Acquired by Amazon) (September 2014 – July 2015, Delhi) - Led front-end development team (6 developers). Worked on Akosha website and internal chat web application (AngularJS). Developed HTML5 hybrid web pages with Polymer JS for Android webview and admin dashboard with JQuery/Bootstrap 3.
+*   Internship, Placelyrics (July 2013, Pune) - Developed responsive, screen resolution-specific webpages using HTML5, CSS3, Javascript, Ajax, JQuery.
+Last Education: Computer Engineering, B.E. (2014)
+Other Education:
+School Name: University of Pune
+Certifications:
+*   Invited To Compete Regional Round Of Asia Pacific, ACM ICPC (Amritapuri site: 2013-2014, 2011-2012; Bangalore site: 2012-2013)
+*   Invited To Compete At PUNE IT IDOL FINALS, COEP, PUNE (Won multiple programming competitions at college level)
+Skills:
+*   Front End: HTML5, CSS3, Javascript, ReactJS, JQuery, Canvas, AngularJS, Polymer JS, Bootstrap 3, Ajax, Webview, WebSocket, Single Page Application (SPA), Iframes
+*   Server Side: JAVA, Spring Boot, Microservices, OSGi Framework, ElasticSearch, MongoDB, SQL, Kafka, Kubernetes
+*   Mobile (Android): JAVA, XML, Jetpack, Native wrapper, Retrofit, Volley
+*   Mobile (iOS): Swift, Xcode
+*   Other: Dart, StageXL, Google Maps V3 API
+Languages:
+Projects:
+*   Fatafat Samachar App (Owner): Popular Hindi News App on Android, 2 Million+ Installs. Technologies: JAVA, XML, Firebase, Retrofit, Volley.
+*   IndiaChat App (Owner): Indian social network app, 500K+ Installs. Technologies: AWS SDK, Firebase Cloud Functions, CloudFront.
+*   Maps App on Windows 8+ (Owner): Client application for Google Maps on Windows 8, 1.6 Million+ unique downloads. Technologies: HTML5, CSS3, Javascript, Google Maps V3 API.
+Domain Expertise: Full Stack Development, Engineering Management, Mobile App Development (Android/iOS), Web Development, Gaming Platform Development (Rummy), Microservices Architecture, Real-time Data Communication, System Migration, Code Quality & Scalability, Cross-functional Team Leadership.
+Tools: Spring Boot, ElasticSearch, MongoDB, SQL, Kafka, Kubernetes, Firebase, AWS SDK, Xcode, Jetpack, JQuery, Bootstrap 3, Polymer JS, Canvas, StageXL, Dart, Git (implied).
+Soft Skills: Leadership, Team Collaboration, Professional Growth, Code Review, Strategic Architecture, Performance Enhancement, System Migration, Maintainability, Problem-Solving, Mentoring."
+16,"ID: 
+Name: Ayushi Tripathi
+Email: tripathiayushi638@gmail.com
+Phone: +91 8573899893
+Location: Gurugram, Haryana
+DOB: 
+Gender: 
+Job Title: Senior RTL Design Engineer
+Experience (in years): 2
+Previous Companies: Logic Fruit technologies
+Last Education: B.Tech in Electrical Engineering, Bundelkhand Institute of Engineering and Technology (2019 - 2022), 9.23/10 CGPA
+Other Education: 
+- Diploma in Electrical Engineering, Government Polytechnic Kanpur (2015 - 2018), 83.03/100
+- Intermediate (12th, UP Board), S.K. INTER COLLEGE, Ait (jalaun) (2014 - 2015), 92.20/100
+School Name: Bundelkhand Institute of Engineering and Technology, Government Polytechnic Kanpur, S.K. INTER COLLEGE, Ait (jalaun)
+Certifications: 
+- Certification in AMD Adaptive Computing Partner Program
+- Engineering Trainee Under PGCIL
+- Engineering Trainee at Vardhan Consulting Engineers Solar PV Designing and Simulation (May 2020 - July 2020)
+Skills: 
+- RTL Design and Verification: VHDL/Verilog, Python, Shell Scripting, FPGA Design flow, RTL Synthesis and Optimisations, Questasim
+- Verification and Testing: Functional test planning, compliance test suite development, debugging and analysis
+- Automation: Regression testing and verification using Python and Shell scripts
+- Protocol Expertise: CXL 2.0/CXL 3.0 (CXL Cache for Cache Coherency and CXL Mem for Memory Expander), PCIE Gen5/Gen6, I2C, USB, AXI/AHB Protocols
+- Project Management: JIRA, Git Version Control, Confluence
+Languages: 
+Projects: 
+- Modelling & Simulation of MPPT Techniques of PV systems (Final Semester Project – BIET Jhansi, Feb 2022 – April 2022): Focused on MPPT techniques, comparing literature algorithms with proposed algorithm.
+Domain Expertise: CXL 2.0/CXL 3.0 Protocol Analyzer, PCIe Gen6, Xilinx Versal FPGAs, High-speed serial interfaces, Clock Domain Crossing (CDC), RTL Design and Architecture, Timing Closure, FPGA Design Cycle (spec analysis, RTL development, synthesis, implementation, bitfile generation, hardware validation), Hardware-level issue resolution, Regression Testing, Solar PV Designing and Simulation, MPPT Techniques.
+Tools: VHDL, Verilog, Python, Shell Scripting, Questasim, JIRA, Git, Confluence, Xilinx Versal FPGAs.
+Soft Skills: Collaboration, Problem-solving, Debugging, Guiding, Test scenario development, Architectural design."
+17,"ID: 
+Name: NIRAV KUMAR
+Email: kumarnirav@yahoo.com
+Phone: +91-9886493790
+Location: Bangalore, India
+DOB: 
+Gender: 
+Job Title: Senior Leader, Head of AI and Engineering
+Experience (in years): 25+ years
+Previous Companies: Navatech.ai, [24]7.ai, Halodoc, Oracle, Walmart Labs, NetApp
+Last Education: MBA (Post Graduate Diploma in Software Enterprise Management)
+Other Education: B.E (Bachelor of Eng.) in Telecommunication Engineering
+School Name: Indian Institute of Management Bangalore, Bangalore University – RV College of Engineering
+Certifications: PMP (Project Management Professional) from PMI, USA
+Skills: Generative AI, Conversational AI, RAG, LLM, Natural Language Processing-NLP, Deep/Machine Learning Algorithms, Anomaly detection, Clustering, Classification, TensorFlow, Spark, Kafka, Elastic Search, Hadoop, HDFS, HBase, Collibra, Talend, Hive, MongoDB, Cassandra, Redshift, Airflow, Tableau, Looker, Domo, ThoughtSpot, Metabase, Oracle, Teradata, Postgres, MySQL, NoSQL, HTML5, JavaScript, AngularJS, ReactJS, NodeJS, JSON, XML, REST API, Google Analytics, Firebase, Microservices, CI/CD, Jenkins, Terraform, Ansible, SAST, Containerisation (Docker/Kubernetes), AWS, GCP, Azure, Python, R, Java, Golang, C++, C, Agile, Waterfall.
+Languages: Hindi, English
+Projects:
+    *   Developed Data Engineering pipelines for Batch and Real-time processing on AWS (Redshift, Airflow, AWS Glue) and GCP (Google Dataflow, Apache Beam, Kafka, Cassandra, Big Query).
+    *   Engineered Data Lakes using S3, EMR, Hudi, Hive, Spark, and HDFS, serving as a single source of truth.
+    *   Developed scalable AI/ML platforms using Kubeflow for model training and inference.
+    *   Implemented Conversational AI (nAI) for Enterprise Health and Safety, incorporating multimodal AI (Text, Speech, Image) and Retrieval-Augmented Generation (RAG).
+    *   Designed and implemented Agentic AI workflows for document generation using AutoGen.
+    *   Built AI models for ICD-10 (Disease Diagnostic code) Prediction, Upselling Recommendations, User Personalisation, and Linear Regression for sales volume prediction.
+    *   Developed Hadoop-based Big Data platform for NetApp’s AutoSupport (call home technology) and associated web-based Dashboard and Reporting applications (MyASUP).
+    *   Designed Data Services for Cloud Access Security Brokers (CASB) using Elastic Search, focusing on security threat monitoring (UEBA, anomaly detection) and compliance reporting.
+    *   Led development of Next Gen Data integration platform using HDFS, Hive, Spark, Apache Atlas, and Talend.
+    *   **Patent**: Mainframe data flow optimization for data integration (U.S. Application No.:16/001,320).
+Domain Expertise: Software Product Development, Data Platform, Data Science, Full-Stack Engineering, Cloud-Based Innovation, AI/ML, Generative AI, Conversational AI, Big Data, Business Intelligence, Enterprise Security (CASB), Health and Safety Management, Retail Analytics, Financial Analytics.
+Tools: Redshift, Airflow, AWS Glue, Google Dataflow, Apache Beam, Kafka, Cassandra, Big Query, S3, EMR, Hudi, Hive, Spark, Kubeflow, HDFS, HBase, Flume, Datastax Solr, Elastic Search, Kibana, Packer, Terraform, Ansible, Apache Atlas, Talend, Jira, Rally, Clarity, TensorFlow, AutoGen.
+Soft Skills: Visionary, Results-driven, Technology Leadership, Team Leadership (high-performing, cross-functional), Scalable Architecture Design, Spearheading AI-driven Solutions, Optimizing Business Performance, Delivering Actionable Insights, Customer Experience Focus, Project Management, Strategic Product Development, Inclusive Leadership, Problem Solving, Teamwork, Thought Leadership."
+18,"ID: N/A
+Name: DIVIJ JAIN
+Email: divijjain00@gmail.com
+Phone: 9953731179
+Location: Palam Vihar, Gurgaon, Haryana 122017
+DOB: N/A
+Gender: N/A
+Job Title: R&D FPGA Design Engineer, RTL Design Engineer
+Experience (in years): 1.3 years (1 year 4 months total professional experience. Details below.)
+Previous Companies:
+*   Nippon Data Systems Ltd. (Keysight Technologies): R&D FPGA Design Engineer (September 2024 - Present)
+*   Optimized Solutions Limited: RTL Design Engineer (June 2023 - September 2024)
+Last Education: B.Tech in Electronics & Communication Engineering (CGPA: 8.49), University Institute of Engineering & Technology (UIET), MDU (August 2018 – September 2022)
+Other Education:
+*   12th Grade (Non-Medical - 83%), D.A.V Public School, Sec 14, Gurgaon (2017-2018)
+*   10th Grade (CGPA: 8.2), D.A.V Public School, Sec 14, Gurgaon (2015-2016)
+School Name: University Institute of Engineering & Technology (UIET), MDU; D.A.V Public School, Sec 14, Gurgaon
+Certifications: Professional Training: Advanced VLSI Design and Verification (Maven Silicon, May 2022 - May 2023)
+Skills:
+*   **Programming Languages**: Python, C (Datatype, Array, Pointers, Memory Allocation, List, Queues and stacks, Data structure, Functions), VHDL, Verilog, System Verilog
+*   **HDL**: VHDL, Verilog
+*   **HVL**: System Verilog
+*   **Protocols**: AXI, AHB, UART, I2C, SPI, SENT, I2S, ARINC-429, MIL-STD-1553, RS232
+*   **Core VLSI Skills**: RTL Coding (Synthesizable constructs of VHDL), FSM based design, Simulation, Code Coverage, Functional Coverage, Synthesis, Developing Modular Code (VHDL for IPs like ADC, DAC, PID), Board Bringup & Validation
+*   **Operating Systems**: Linux
+*   **Software/Applications**: MS Office, MATLAB & Simulink (HDL generator), draw.io
+Languages: N/A (English implied)
+Projects:
+*   **Protocol Development and Enhancement**: Contributed to SENT, SPI, I2C, I2S, ARINC-429, MIL-STD-1553 protocols, fixed bugs, optimized code, ensured seamless integration for end-users (Hawk, Monarch, Coyote scopes).
+*   **QUADS Project**: AZURE, Digitizer, and Midnight Modules Integration with FPGA - acquired in-depth knowledge of modules, analyzed integration within FPGA systems for optimal performance.
+*   **DAC 2932 & ADC (LTC 231414, AD9653)**: Debugging, Board Bring-up with DC590, Validation, Modular code, SPI Protocol. Worked on Xilinx (Ultrascale Zynq) and Intel (Agilex) FPGA eval boards. Implemented RS232 UART, SPI flash, HPS DDR4, Ethernet 10G/1G, JTAG, programmed Intel SOC DE10 Nano.
+*   **Designing PID Controller**: Understood working, designed code, calculated transfer function, plotted graph using MATLAB. Utilized HDL generator from MATLAB/Simulink and developed design flow with draw.io.
+*   **Router 3X1**: Designed an 8-bit data packet router to three output channels using Verilog (HDL) and SystemVerilog (HVL), verified with Questasim and ISE.
+*   **Verification of MOD-12 Loadable Up-Down Counter**: Designed and verified functionality using SystemVerilog dynamic TB.
+*   **Door Lock System using Arduino Uno**: Designed a digital door lock with Arduino Uno, keypad, and LCD display for security access.
+Domain Expertise:
+*   **VLSI**: ASIC/FPGA front-end Design and Verification, FPGA design for Oscilloscopes, Photonics, AWG (Arbitrary Waveform Generator), BERT (Bit Error Rate Tester), Digitizer, Logic Analysis, Protocol Analysis.
+*   **Industries Served**: Computer, Semiconductor, Wireless, Automotive, Storage, Communication, Quantum.
+*   **Engineering**: Electronics & Communication Engineering.
+Tools: Mentor Graphics (Quartus, Questasim), Xilinx (ISE, Vivado), Xilinx FPGAs (Ultrascale Zynq series), Intel FPGAs (Agilex series, SOC DE10 Nano), MATLAB, Simulink, draw.io, Arduino Uno.
+Soft Skills: Presentation, Communication, Critical Thinking, Collaboration, Problem Solving, Debugging."
+19,"ID:
+Name: Biswajit Kumar Singh
+Email: biswajitkumarsingh222@gmail.com
+Phone: 8133962194
+Location: Delhi, India
+DOB: 10th March 1998
+Gender: Not specified
+Job Title: Digital Signal Processing Engineer
+Experience (in years): 4+ years
+Previous Companies: Bharat Secure Aero (March 2021 - November 2022)
+Last Education: B. Tech, Central Institute of Technology, Kokrajhar Assam (Gauhati University), 2020, 7.8 CGPA
+Other Education:
+    *   12th, Government Higher Secondary School Bordumsa, Arunachal Pradesh (CBSE), 2016, 60.80%
+    *   10th, Government Secondary School Gidding, Arunachal Pradesh (CBSE), 2014, 8.4 CGPA
+School Name: Central Institute of Technology, Kokrajhar Assam
+Certifications: Customized Xilinx training program by Sandeepani School of Embedded System Design
+Skills:
+    *   **Programming Languages:** Verilog HDL, Matlab Scripting
+    *   **Technical:** Simulation of waveform, Upgradation of waveform (Xilinx ISE to Vivado/Vitis), Physical layer IP generation, Integration of IP of physical layer subsystem, Bitstream generation, Waveform Porting on SDRs (Virtex6, Zynq Ultrascale+ MPSoC, Zynq Ultrascale+ RFSoC), Drone Jammer Testing & Deployment, Parameter testing (VSWR, Impedance), Antenna testing (Omni, Yagi Uda, Helical, Sectorial), Mobile Phone Jammer Testing & Research, RTL simulation of digital filter (VLSI)
+    *   **Other:** Flying DJI Phantom and Mavic drones
+Languages:
+    *   Hindi (Read, Write, Speak)
+    *   English (Read, Write, Speak)
+    *   Assamese (Speak)
+    *   Bhojpuri (Speak)
+Projects:
+    *   **WESEE (MoD):**
+        1.  Testing and trial of Buran Waveform
+        2.  Upgradation of Data Waveform (Physical Layer)
+        3.  Porting of Waveform on Virtex6 based SDR
+        4.  Porting of Waveform on Zynq Ultrascale+ MPSoC based SDR
+        5.  Porting of Waveform on Zynq Ultrascale+ RFSoC based SDR
+    *   **Bharat Secure Aero:**
+        1.  UAV/Drone Detection and Jamming (testing/deployment of drone jammer, testing parameters like VSWR/Impedance, antenna testing)
+        2.  Mobile Phone Jammer (testing/deployment of sectorial antenna & jammer, research on range factors, site testing)
+    *   **Final Year Project:** RTL simulation of digital filter (VLSI)
+    *   **Internships:**
+        1.  Human exoskeleton project (IIEST SHIBPUR)
+        2.  Electricity generation process (NTPC Bongaigaon)
+        3.  Telecommunication systems (Telecommunication Engineering Centre, MoC&IT)
+Domain Expertise: Digital Signal Processing, R&D in Defense Industry, Embedded Development, System Integration, Waveform Simulation & Upgradation, SDR Porting, Drone Jamming, Mobile Phone Jamming, VLSI.
+Tools:
+    *   **Software:** Matlab (2010, 2019a, 2019b), Simulink, Xilinx ISE (12, 13.1), Vivado (2019.1, 2020.2), GNU Radio, Vitis (2019.1, 2020.2), Xilinx System Generator
+    *   **Hardware:** SDRs (aircraft, ship, USRP X310), Arduino, Spectrum Analyzer, VNA (Vector Network Analyzer), Oscilloscope, Function Generator, RF Card FMCOMMS5 (AD9361), FPGA Boards (ZCU104, ZedBoard, Zynq ZC706)
+Soft Skills: Communication, Problem-solving, Self-management, Confidence, Research and Planning (Identifying Problems, Gathering Information, Developing Evaluations, Calculating Results)"
+20,"ID: 
+Name: Anubhav Mahna
+Email: anubhavmahna@gmail.com
+Phone: +91-9873397417
+Location: Ghaziabad, Uttar Pradesh, India (previously Abu Dhabi, UAE)
+DOB: 
+Gender: 
+Job Title: Senior Sales Manager
+Experience (in years): Approx. 19 years (since June 2005)
+Previous Companies: FABCON INDIA PVT Ltd, RECO MACHINE CO., Auric Solutions Pvt Ltd, AL WATAN GROUP, FCS Computer System Pte Ltd, Shangri-La Hotel
+Last Education: Bachelor in Computer Application (BCA)
+Other Education: CBSE in Commerce Stream
+School Name: IGNOU, Ghaziabad Public School
+Certifications: 
+Skills: 
+    *   **Technical/Software:** EXCEL, MICROSOFT WINDOWS, POWERPOINT, WINDOWS 98, WORD, CRM Handling, MS-Office, Window 95, Windows 98.
+    *   **Sales & Business Development:** Lead Generation, Direct Calling, Sales Target Achievement, Revenue Growth (8-figure and 7-8 figure), Channel Network Setup (20+ System Integrators), Strategic Tie-ups (with PMC), Client Handling, Product Explanation & Marketing, Product Demonstration, Quotations Follow-ups, Payments & Orders, MIS Records, Payment Collection, Business Reviews & Action Plans, Prospecting, Pitches, Building Client Relationships, Forecasting Sales, Tracking Account Activity, Identifying Campaigns/Products/Distribution Channels, Selling communications, IT hardware, voice applications, broadband connections, microchips, network applications, services, data, software, cloud based technologies, Integrated Sales & Marketing Plans, Product Line Development, Hotel Room Sales, Securing new accounts, Maintaining existing accounts.
+    *   **Management:** Sales Team Coordination, Managing Core Business Functions, Department Planning, Prioritizing and Executing Projects.
+Languages: 
+Projects: 
+Domain Expertise: UPS & Servo Stabilizer Systems, Snack Food Processing & Packaging Systems, Magnetic Particle Inspection (Magnaflex), IT Infrastructure & Project Outsourcing, Data & Voice Solutions, Structured Cabling Systems (Cat5, Cat6, Cat7, Fibber Optic), Hospitality (Hotel Sales), Oil & Gas Sector (IT cabling).
+Tools: UPS, Servo Stabilizer, Snack Food Processing Machines, Packaging Line Systems, Magnetic Particle Inspection Machine (MAGNAFLEX), Florescent powder (oil & water based), Carrier oil, Ultra Violet LED light, ASTM checking for crack detector, Centrifuge tube, De-Magnetizer (tunnel type, trolley type), Auto Clamp-De clamp, Auto Spray, Auto Magnetize, Gauss meter, Win Suite, Win Voice, PMS, POS, E-Connect.
+Soft Skills: Professional Dedication, Multilateral Experience, International Exposure, Leadership, Strategic Thinking, Negotiation, Relationship Building, Interpersonal Communication, Customer Service, Team Building, Client Fulfillment, Detail-Oriented, Problem Solving, Management & Operations, Training, Ability to understand core objectives."
+21,"ID:
+Name: Hemant Gupta
+Email: hemantguptadevops@gmail.com
+Phone: +91-9599515306
+Location: New Delhi, India
+DOB:
+Gender:
+Job Title: Lead Engineer | DevOps Architect | Cloud Infrastructure Specialist
+Experience (in years): 11+ years
+Previous Companies: EPAM SYSTEMS, Airtel International LLP, Adidas India Pvt. Limited, One Mobikwik Systems Pvt. Ltd. & Zaakpay, Sentieo India Pvt. Ltd., NEARBUY(Parent Company-Groupon), Amdocs Development Centre India, Wizpert (Freelance)
+Last Education: B.Tech (Information Technology)
+Other Education: Higher Secondary Certificate, Senior Secondary Certificate
+School Name: Guru Gobind Singh Indraprastha University; Andhra Education Society Senior Secondary School
+Certifications: HashiCorp: Terraform Associate (2023), CKAD: Certified Kubernetes Application Developer (2022), CKA: Certified Kubernetes Administrator (2022), AWS Certified: Solutions Architect– Associate (2018)
+Skills: Cloud Architecture, DevOps Transformation, Cloud Cost Optimization, Infrastructure as Code (IaC), Automation, Container Orchestration, Database Administration, Monitoring & Logging, CI/CD, Site Reliability Engineering (SRE), Performance Optimization, Disaster Recovery (DR), Business Strategy, Team Leadership, Mentorship, Agile, Scrum, Software Development, Scripting, Network Management, Problem Solving
+Languages:
+Projects:
+*   Led Thanos Proof-of-Concept (POC) for a global view of metrics across environments.
+*   Led DC-DR POC for production, utilizing Flux and Git for disaster recovery strategy.
+*   Developed Django Python Release Framework to automate coding, build management, and deployment processes.
+*   Created a Django Python DB Query Dashboard for database query monitoring.
+*   Conducted MongoDB failover Proof-of-Concept (POC), including slow query detection script.
+*   Presented on AWS Spot Instances use cases (MongoDB, Redis, Node.js on ECS).
+*   Engineered an end-to-end solution for launching Spot Instances with failover.
+*   Developed a UI tool for AWS EC2 Container Service (ECS) management using shell scripting and Apache.
+Domain Expertise: Healthcare, Energy, Telecommunications, Retail, E-commerce, Payments/Finance, Consulting (programming/logic challenges)
+Tools: AWS (Web Services, EC2, S3, EKS, ECS, VPC, Route 53, CloudFormation, OpsWorks, CLI), Azure (AKS), Docker, Kubernetes, Terraform, Ansible, Chef, Jenkins, Prometheus, Grafana, ELK (Elasticsearch, Logstash, Kibana), Opsgenie, Dynatrace, New Relic, Elastic APM, MySQL, PostgreSQL, MongoDB, Redis, RabbitMQ, Kafka, Python, Bash, Django, Java, C, C++, JavaScript, HTML, JSP, Nginx, Apache, WebSphere, WebLogic, JBoss, Git, Flux, Minio, Consul, Thanos, Kafkadrop UI, TWS, Postman, Swagger UI, ovirt-engine, HA-proxy"
+22,"ID:
+Name: ASHISH MISHRA
+Email: ashish.june17@gmail.com
+Phone: +91-8376091484
+Location: Noida, U.P., India
+DOB:
+Gender:
+Job Title: Generative AI Engineer and Technical Leader
+Experience (in years): 12+ years in software engineering (7 years at Microsoft)
+Previous Companies: Microsoft, Quantum Softech, Digital FoodTalk, Unikove Technologies, Linchpin Technologies
+Last Education: Master of Computer Applications (MCA) – JSS Academy of Technical Education, Noida (2010–2013)
+Other Education: Bachelor of Computer Applications (BCA) – TMIMT, Moradabad (2007–2010)
+School Name: JSS Academy of Technical Education, Noida; TMIMT, Moradabad
+Certifications: AZ-204 Microsoft Azure Developer – Cognixia (2023), Azure DevOps Certification – Whizlabs (2022), AWS Certification – Udemy (2021), PMI Certified Product Manager (2020), Generative AI Specialization – Microsoft (2024), Growth Mindset Award – Microsoft
+Skills: Generative AI & LLMs (Ollama, Phi3, Llama, GPT, LangChain, Hugging Face, Transformers), Machine Learning & NLP (PyTorch, RAG, Conversational AI, Vector Databases, Information Retrieval), Prompt Engineering (Few-shot learning, Chain-of-thought, Agentic AI workflows), Cloud & DevOps (Microsoft Azure, AWS, Docker, Kubernetes, Terraform, CI/CD Pipelines, Azure DevOps), Programming & Databases (Python, JavaScript, iOS, SQL, Sqlite), Agile practices
+Languages:
+Projects: Technical Support AI Tool (conversational AI, >90% accuracy), AI-driven Analytics Pipeline (automated data processing & reporting system), AI-powered technical support platform (reduced resolution time 40%, boosted CSAT 25%), 2 AI apps (built from concept to production using LangChain & open-source LLMs), Automated cloud-based analytics tool (reduced manual effort 70%), High-profile iOS apps (for BMW, Oxford University, KFC)
+Domain Expertise: Generative AI, LLMs, AI-powered solutions, Software Engineering, Technical Leadership, Cloud-native DevOps, Customer Experience Enhancement, Business Efficiency, Web & Mobile Development
+Tools: Ollama, Phi3, Llama, GPT, LangChain, Hugging Face, Transformers, PyTorch, RAG, Vector Databases, Microsoft Azure, AWS, Docker, Kubernetes, Terraform, Azure DevOps, Python, JavaScript, iOS, SQL, Sqlite
+Soft Skills: Technical Leadership, Team Leadership, Project Delivery, Automation, Problem Solving, Reliability Assurance, Agile Methodologies, Product Management, Growth Mindset"
+23,"ID:
+Name: ASHISH MISHRA
+Email: ashish.june17@gmail.com
+Phone: +91-8376091484
+Location: Noida, U.P., India
+DOB:
+Gender:
+Job Title: Generative AI Engineer and Technical Leader
+Experience (in years): 12+ years in software engineering (7 years at Microsoft)
+Previous Companies: Quantum Softech, Digital FoodTalk, Unikove Technologies, Linchpin Technologies
+Last Education: Master of Computer Applications (MCA) – 2010–2013
+Other Education: Bachelor of Computer Applications (BCA) – 2007–2010
+School Name: JSS Academy of Technical Education, Noida (MCA); TMIMT, Moradabad (BCA)
+Certifications:
+*   AZ-204 Microsoft Azure Developer – Cognixia (2023)
+*   Azure DevOps Certification – Whizlabs (2022)
+*   AWS Certification – Udemy (2021)
+*   PMI Certified Product Manager (2020)
+*   Generative AI Specialization – Microsoft (2024)
+*   Growth Mindset Award – Microsoft
+Skills:
+*   Generative AI & LLMs: Ollama, Phi3, Llama, GPT, LangChain, Hugging Face, Transformers
+*   Machine Learning & NLP: PyTorch, RAG, Conversational AI, Vector Databases, Information Retrieval
+*   Prompt Engineering: Few-shot learning, Chain-of-thought, Agentic AI workflows
+*   Cloud & DevOps: Microsoft Azure, AWS, Docker, Kubernetes, Terraform, CI/CD Pipelines
+*   Programming & Databases: Python, JavaScript, iOS, SQL, Sqlite
+*   Agile practices
+Languages: Python, JavaScript, iOS, SQL, Sqlite (programming languages)
+Projects:
+*   Technical Support AI Tool: Conversational AI handling user issues in real-time with >90% accuracy.
+*   AI-driven Analytics Pipeline: Automated data processing & reporting system for customer insights.
+Domain Expertise: Generative AI, LLMs, AI-powered solutions, Machine Learning, NLP, Cloud-native DevOps, Technical Support, Web & Mobile development, Automation.
+Tools: Ollama, Phi3, Llama, GPT, LangChain, Hugging Face, Transformers, PyTorch, RAG, Docker, Kubernetes, Terraform, Microsoft Azure, AWS, Azure DevOps.
+Soft Skills: Technical Leadership, Team Leadership, Problem-solving, Building AI-driven platforms, Reducing operational costs, Improving deployment frequency, Improving sprint velocity, Enhancing customer experience, Boosting CSAT, Automation, Agile practices."
+24,"ID:
+Name: PRIYA RATHOR
+Email: rathorpriya1718@gmail.com
+Phone: +91 9528482769
+Location: 44/322/139, Beedha Nagar Bodla, Agra, 282010
+DOB:
+Gender:
+Job Title: Python Developer (Current), Python Developer Intern (Previous)
+Experience (in years): Approximately 2 years (7 months at OMR India Outsources Pvt. Ltd. + 1 year 9 months at TechEunoia International Pvt Ltd.)
+Previous Companies: OMR India Outsources Pvt. Ltd., TechEunoia International Pvt Ltd.
+Last Education: Masters of Computer Application (SGPA: 7.65)
+Other Education: Bachelor of Science (Mathematics)
+School Name: Dr. A.P.J. Abdul Kalam Technical University (AKTU), India (for MCA); Dr Bhimrao Ambedkar University, Agra (DBRAU), India (for B.Sc)
+Certifications: Generative AI by Microsoft and LinkedIn, Developer Job Simulation by Accenture Nordics, MERNStack by SimpleLearn
+Skills:
+  Programming Languages: Python, JavaScript (React), HTML, CSS, SQL
+  Machine Learning & Deep Learning: Scikit-learn, TensorFlow, Keras, Transfer Learning, Fine-tuning LLMs
+  AI & NLP: Open AI, LangChain, LangGraph, LlamaIndex, RAG, NLP, spaCy, Hugging Face
+  Databases: MySQL, MongoDB, FAISS, ChromaDB, DataStax
+  Cloud Services: AWS (S3, EC2, RDS, Route53), Vercel, Netlify, Render
+  Version Control: Git, GitHub
+Languages: Not specified (human languages)
+Projects:
+  Business Doctor: Developed an AI business advisor using LangChain, OpenAI, RAG, and embeddings for strategic business insights; created intelligent AI agents for personalized planning, market analysis, competitive, and strategy recommendations; integrated n8n to automate workflows and manage data pipelines; deployed on AWS using scalable infrastructure; collaborated in a 3-member team (AI, backend, frontend).
+  INNOV JAM - AI - Based Assessment System: Developed and integrated an NLP-based AI tool to assess student answers against ideal responses using LLM workflows; built custom PDF parsing tools to extract structured data (questions, durations, instructions) from unstructured formats; utilized LangChain, LangGraph, and context-aware pipelines to orchestrate modular AI logic and response evaluation; ensured seamless backend-AI communication.
+  Telegram AI Scheduler (n8n): Built intelligent workflows using n8n to automate transcription, task creation, and event scheduling; automates Telegram interactions by transcribing audio, processing text, and generating intelligent responses using AI; integrates Google Gemini Chat with memory support for smart conversational task management and reminders; connects Google Tasks and Calendar for creating, retrieving, and managing personal productivity; provides real-time task creation and calendar event scheduling directly through Telegram chatbot automation; enhances workflow by combining transcription, AI agent decision-making, and Google productivity tools; designed AI-powered chat agents with memory in n8n.
+Domain Expertise: Generative AI, LLM-based solution development, NLP-driven solutions, Automated Assessments, Business Planning, Intelligent Content Generation, Educational Assessments, Machine Learning, AI Applications.
+Tools: OpenAI APIs, LangChain, LangGraph, spaCy, RAG pipelines, Tavily, n8n, Hugging Face, Scikit-learn, TensorFlow, Keras, MySQL, MongoDB, FAISS, ChromaDB, DataStax, AWS (EC2, S3, RDS, Route53), Vercel, Netlify, Render, Git, GitHub, Google Gemini Chat, Google Tasks, Google Calendar.
+Soft Skills: Collaboration, Problem-solving, Continuous learning, Innovation."
+25,"ID:
+Name: ASHISH MISHRA
+Email: ashish.june17@gmail.com
+Phone: +91-8376091484
+Location: Noida, U.P., India
+DOB:
+Gender:
+Job Title: Generative AI Engineer and Technical Leader
+Experience (in years): 12+ years in software engineering (7 years at Microsoft)
+Previous Companies: Microsoft (Oct 2018 – Present), Quantum Softech (Jan 2018 – Oct 2018), Digital FoodTalk (Jan 2015 – Jan 2018), Unikove Technologies (Jun 2014 – Jan 2015), Linchpin Technologies (Jan 2013 – Jun 2014)
+Last Education: Master of Computer Applications (MCA) – JSS Academy of Technical Education, Noida (2010–2013)
+Other Education: Bachelor of Computer Applications (BCA) – TMIMT, Moradabad (2007–2010)
+School Name: JSS Academy of Technical Education, Noida; TMIMT, Moradabad
+Certifications: AZ-204 Microsoft Azure Developer – Cognixia (2023), Azure DevOps Certification – Whizlabs (2022), AWS Certification – Udemy (2021), PMI Certified Product Manager (2020), Generative AI Specialization – Microsoft (2024), Growth Mindset Award – Microsoft
+Skills: Generative AI, LLMs, Machine Learning, NLP, RAG, Conversational AI, Vector Databases, Information Retrieval, Prompt Engineering (Few-shot learning, Chain-of-thought, Agentic AI workflows), Cloud (Azure, AWS), DevOps (Docker, Kubernetes, Terraform, CI/CD Pipelines), Software Engineering, Building AI-driven platforms, Automation, Agile practices.
+Languages: Python, JavaScript, SQL
+Projects: Technical Support AI Tool (conversational AI handling user issues in real-time with >90% accuracy); AI-driven Analytics Pipeline (automated data processing & reporting system for customer insights).
+Domain Expertise: Generative AI, AI-powered solutions, LLMs, Software Engineering, Technical Leadership, Cloud-native DevOps, Customer Experience Enhancement, Business Efficiency.
+Tools: Ollama, Phi3, Llama, GPT, LangChain, Hugging Face, Transformers, PyTorch, Microsoft Azure, AWS, Docker, Kubernetes, Terraform, CI/CD Pipelines, Sqlite
+Soft Skills: Technical Leadership, Team Leadership, Problem Solving, Project Management (PMI Certified), Strategic Planning, Communication, Mentorship."
+26,"ID:
+Name: PRIYA RATHOR
+Email: rathorpriya1718@gmail.com
+Phone: +91 9528482769
+Location: Agra, India
+DOB:
+Gender:
+Job Title: Python Developer
+Experience (in years): 1
+Previous Companies: OMR India Outsources Pvt. Ltd., TechEunoia International Pvt Ltd.
+Last Education: Masters of Computer Application (Expected June 2025)
+Other Education: Bachelor of Science (Mathematics) (Aug 2022)
+School Name: Dr. A.P.J. Abdul Kalam Technical University (AKTU), India, Dr Bhimrao Ambedkar University, Agra (DBRAU), India
+Certifications: Generative AI by Microsoft and LinkedIn, Developer Job Simulation by Accenture Nordics, MERNStack by SimpleLearn
+Skills:
+- Programming Languages: Python, JavaScript (React), HTML, CSS, SQL
+- Machine Learning & Deep Learning: Scikit-learn, TensorFlow, Keras, Transfer Learning, Fine-tuning LLMs
+- AI & NLP: OpenAI, LangChain, LangGraph, LlamaIndex, RAG, NLP, Hugging Face, spaCy
+- Databases: MySQL, MongoDB, FAISS, ChromaDB, DataStax
+- Cloud Services: AWS (S3, EC2, RDS, Route53), Vercel, Netlify, Render
+- Version Control: Git, GitHub
+Languages:
+Projects:
+- Business Doctor: Developed an AI business advisor using LangChain, OpenAI, RAG, and embeddings for strategic business insights. Created intelligent AI agents offering personalized planning, market analysis, competitive, and strategy recommendations. Integrated n8n to automate workflows, manage data pipelines, and support dynamic retrieval-augmented generation. Deployed the solution on AWS using scalable infrastructure. Collaborated in a 3-member team.
+- Onscreen Marking System: Development and integration of NLP-based AI tool to assess student answers against ideal responses using LLM workflows. Built custom PDF parsing tools to extract structured data. Utilized LangChain, LangGraph, and context-aware pipelines. Integrated OpenAI API to dynamically generate and evaluate subjective/objective questions. Designed and implemented AI workflows using LangGraph for conversational flow control and question generation logic. Utilized Tavily for AI-powered retrieval and context enrichment. Developed logic for real-time scoring and AI-driven feedback. Ensured seamless backend-AI communication. Deployed AI services on AWS EC2.
+- INNOV JAM - AI-Based Assessment System: Built and integrated multiple AI tools using OpenAI, LangChain, LangGraph, RAG, and Tavily for NLP-driven solutions. Designed workflows for real-time question generation, assessment scoring, and contextual feedback delivery. Developed custom PDF parsing tools to extract structured data from diverse formats. Deployed AI models and services on AWS (EC2, S3). Collaborated cross-functionally with frontend/backend developers. Applied version control and modular architecture. Organized scalable project architecture and deployed AI services on AWS. Collaborated with backend and frontend developers.
+Domain Expertise: AI, NLP, LLM, Education Technology, Business Advisory, Automation
+Tools: OpenAI, LangChain, LangGraph, RAG, Tavily, n8n, Hugging Face, spaCy, Scikit-learn, TensorFlow, Keras, Leetcode, Portfolio, LinkedIn
+Soft Skills: Continuous learning, Innovation, Collaborative development, Cross-functional collaboration, Problem-solving, Passionate."

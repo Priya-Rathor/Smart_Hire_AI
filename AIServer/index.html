@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Screening System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica', 'Arial', sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: #161b22;
+            border-right: 1px solid #30363d;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 4px;
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .main-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .main-content::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+
+        .main-content::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 5px;
+        }
+
+        .section-title {
+            color: #c9d1d9;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-group {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 8px;
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .toggle-item:hover {
+            background: #161b22;
+        }
+
+        .toggle-item label {
+            font-size: 13px;
+            color: #8b949e;
+            cursor: pointer;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 36px;
+            height: 20px;
+            background: #30363d;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #2ea043;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            left: 18px;
+        }
+
+        .select-box {
+            width: 100%;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #c9d1d9;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .select-box:hover {
+            border-color: #58a6ff;
+        }
+
+        .select-box:focus {
+            border-color: #58a6ff;
+        }
+
+        .upload-area {
+            background: #0d1117;
+            border: 2px dashed #30363d;
+            border-radius: 6px;
+            padding: 32px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: #58a6ff;
+            background: #161b22;
+        }
+
+        .upload-area.dragover {
+            border-color: #58a6ff;
+            background: #161b22;
+        }
+
+        .upload-area p {
+            color: #8b949e;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .upload-area .limit {
+            color: #6e7681;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: #238636;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2ea043;
+        }
+
+        .btn-secondary {
+            background: #21262d;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+        }
+
+        .btn-secondary:hover {
+            background: #30363d;
+        }
+
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #c9d1d9;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #8b949e;
+            font-size: 16px;
+        }
+
+        .intro-section {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .intro-section h2 {
+            font-size: 20px;
+            color: #c9d1d9;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .intro-section p {
+            color: #8b949e;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .info-box {
+            background: #0d1117;
+            border: 1px solid #1f6feb;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .info-box p {
+            color: #58a6ff;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .results-section {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 24px;
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .results-section h2 {
+            font-size: 20px;
+            color: #c9d1d9;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            background: #238636;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #c9d1d9;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #58a6ff;
+        }
+
+        .search-btn {
+            padding: 8px 20px;
+            background: #238636;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover {
+            background: #2ea043;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0d1117;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #8b949e;
+            border-bottom: 1px solid #30363d;
+        }
+
+        td {
+            padding: 12px;
+            font-size: 13px;
+            border-bottom: 1px solid #21262d;
+            color: #c9d1d9;
+        }
+
+        tr:hover {
+            background: #161b22;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #30363d;
+            border-top: 3px solid #58a6ff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-success {
+            background: #0f2817;
+            border: 1px solid #2ea043;
+            color: #3fb950;
+        }
+
+        .alert-error {
+            background: #2b1515;
+            border: 1px solid #da3633;
+            color: #f85149;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6e7681;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #58a6ff;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #8b949e;
+        }
+
+        .collapsible {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .collapsible-header {
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s;
+        }
+
+        .collapsible-header:hover {
+            background: #161b22;
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 16px;
+        }
+
+        .collapsible-content.active {
+            max-height: 500px;
+            padding: 16px;
+        }
+
+        @media (max-width: 968px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #30363d;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Control Panel -->
+    <div class="sidebar">
+        <div class="section-title">
+            <span>⚙️</span> Control Panel
+        </div>
+
+        <div>
+            <label class="section-title">OpenAI API Key 🔑</label>
+            <div class="toggle-group">
+                <div class="toggle-item">
+                    <label>API Connected</label>
+                    <div class="toggle-switch active" id="apiToggle"></div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <label class="section-title">RAG Mode</label>
+            <select class="select-box" id="ragMode">
+                <option>Gemini-RAG</option>
+                <option>OpenAI-RAG</option>
+                <option>Claude-RAG</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="section-title">GPT Model</label>
+            <select class="select-box" id="gptModel">
+                <option>gpt-3.5-turbo</option>
+                <option>gpt-4</option>
+                <option>gpt-4-turbo</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="section-title">Upload resumes</label>
+            <div class="upload-area" id="uploadArea">
+                <div style="font-size: 32px; margin-bottom: 8px;">📄</div>
+                <p>Drag and drop file here</p>
+                <p class="limit">Limit 200MB per file • PDF</p>
+                <input type="file" id="fileInput" accept=".pdf" multiple>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" id="browseBtn">Browse files</button>
+        <button class="btn btn-secondary" id="clearBtn">Clear conversation</button>
+
+        <div class="collapsible">
+            <div class="collapsible-header" id="infoHeader">
+                <span>ℹ️ Information</span>
+                <span>▼</span>
+            </div>
+            <div class="collapsible-content" id="infoContent">
+                <p style="color: #8b949e; font-size: 12px; line-height: 1.6;">
+                    This is a multi-agent RAG system for intelligent resume screening. Upload resumes and use natural language queries to find the best candidates.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Resume Screening System</h1>
+            <p>Multi-Agent RAG Pipeline for Intelligent Candidate Search</p>
+        </div>
+
+        <!-- Introduction -->
+        <div class="intro-section">
+            <h2>📋 Introduction</h2>
+            <p>
+                The system is a RAG pipeline designed to assist hiring managers in searching for the most suitable 
+                candidates out of thousands of resumes more effectively. 💼
+            </p>
+            <p>
+                The idea is to use a similarity retriever to identify the most suitable applicants with job descriptions. 
+                This data is then augmented into an LLM generator for downstream tasks such as analysis, summarization, 
+                and decision-making.
+            </p>
+        </div>
+
+        <!-- Getting Started -->
+        <div class="intro-section">
+            <h2>🚀 Getting Started</h2>
+            <ol style="color: #8b949e; line-height: 1.8; padding-left: 24px;">
+                <li>To set up, please add your OpenAI API key 🔑</li>
+                <li>Type in a job description query 📝</li>
+            </ol>
+
+            <div class="info-box">
+                <p>💡 Please add your OpenAI API key to continue. Learn more about API keys.</p>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="intro-section">
+            <h2>🔍 Search Resumes</h2>
+            <div class="search-bar">
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput" 
+                    placeholder="e.g., Python developer with 3+ years experience in machine learning"
+                >
+                <button class="search-btn" id="searchBtn">Search</button>
+            </div>
+            <div id="searchStatus"></div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-grid" id="statsGrid" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-value" id="totalResumes">0</div>
+                <div class="stat-label">Total Resumes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalAgents">10</div>
+                <div class="stat-label">Active Agents</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="searchResults">0</div>
+                <div class="stat-label">Results Found</div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <h2>
+                📊 Search Results 
+                <span class="badge" id="resultBadge">0 results</span>
+            </h2>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Processing your request...</p>
+            </div>
+
+            <div id="resultsContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000';
+        
+        // Elements
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const browseBtn = document.getElementById('browseBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const resultsSection = document.getElementById('resultsSection');
+        const loading = document.getElementById('loading');
+        const resultsContent = document.getElementById('resultsContent');
+        const resultBadge = document.getElementById('resultBadge');
+        const searchStatus = document.getElementById('searchStatus');
+        const statsGrid = document.getElementById('statsGrid');
+        const apiToggle = document.getElementById('apiToggle');
+        const infoHeader = document.getElementById('infoHeader');
+        const infoContent = document.getElementById('infoContent');
+
+        // Toggle API connection
+        apiToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+        });
+
+        // Collapsible info
+        infoHeader.addEventListener('click', function() {
+            infoContent.classList.toggle('active');
+            const arrow = this.querySelector('span:last-child');
+            arrow.textContent = infoContent.classList.contains('active') ? '▲' : '▼';
+        });
+
+        // Upload interactions
+        browseBtn.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        // Handle file uploads
+        async function handleFiles(files) {
+            for (let file of files) {
+                if (!file.name.endsWith('.pdf')) {
+                    showAlert('Please upload PDF files only', 'error', searchStatus);
+                    continue;
+                }
+
+                const formData = new FormData();
+                formData.append('file', file);
+
+                showAlert(`Uploading ${file.name}...`, 'success', searchStatus);
+
+                try {
+                    const response = await fetch(`${API_BASE}/upload_resume/`, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        showAlert(`✅ ${file.name} uploaded successfully! ID: ${data.id}`, 'success', searchStatus);
+                        updateStats();
+                    } else {
+                        showAlert(`❌ Error: ${data.error}`, 'error', searchStatus);
+                    }
+                } catch (error) {
+                    showAlert(`❌ Connection error: ${error.message}`, 'error', searchStatus);
+                }
+            }
+            fileInput.value = '';
+        }
+
+        // Search functionality
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        async function performSearch() {
+            const query = searchInput.value.trim();
+            
+            if (!query) {
+                showAlert('Please enter a search query', 'error', searchStatus);
+                return;
+            }
+
+            resultsSection.classList.add('active');
+            statsGrid.style.display = 'grid';
+            loading.classList.add('active');
+            resultsContent.innerHTML = '';
+
+            try {
+                const response = await fetch(`${API_BASE}/search_resume/?query=${encodeURIComponent(query)}&top_k=10`);
+                const data = await response.json();
+
+                loading.classList.remove('active');
+
+                if (response.ok) {
+                    displayResults(data);
+                } else {
+                    showAlert(`❌ Error: ${data.error}`, 'error', resultsContent);
+                }
+            } catch (error) {
+                loading.classList.remove('active');
+                showAlert(`❌ Connection error: ${error.message}`, 'error', resultsContent);
+            }
+        }
+
+        // Display results
+        function displayResults(data) {
+            const { search_type, queries, top_results } = data;
+            
+            resultBadge.textContent = `${top_results.length} results`;
+            document.getElementById('searchResults').textContent = top_results.length;
+
+            let html = '';
+
+            if (search_type === 'filter' && data.filter_criteria) {
+                html += `<div class="alert alert-success">
+                    <span>🔍</span>
+                    <span>Filter Search Applied: ${JSON.stringify(data.filter_criteria).substring(0, 100)}...</span>
+                </div>`;
+            } else if (queries && queries.length > 1) {
+                html += `<div class="alert alert-success">
+                    <span>🔍</span>
+                    <span>Semantic Search: Expanded to ${queries.length} query variations</span>
+                </div>`;
+            }
+
+            if (top_results.length === 0) {
+                html += `<div class="empty-state">
+                    <div class="empty-state-icon">🔍</div>
+                    <h3>No Results Found</h3>
+                    <p>Try adjusting your search criteria or upload more resumes</p>
+                </div>`;
+            } else {
+                html += `<div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Location</th>
+                                <th>Job Title</th>
+                                <th>Experience</th>
+                                <th>Education</th>
+                                <th>Skills</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+
+                top_results.forEach(result => {
+                    html += `<tr>
+                        <td><strong>${result.ID}</strong></td>
+                        <td>${result.Name || '-'}</td>
+                        <td>${result.Email || '-'}</td>
+                        <td>${result.Phone || '-'}</td>
+                        <td>${result.Location || '-'}</td>
+                        <td>${result.Job_Title || '-'}</td>
+                        <td>${result.Experience || '-'}</td>
+                        <td>${result.Last_Education || '-'}</td>
+                        <td>${truncate(result.Skills || '-', 60)}</td>
+                    </tr>`;
+                });
+
+                html += `</tbody></table></div>`;
+            }
+
+            resultsContent.innerHTML = html;
+        }
+
+        // Update statistics
+        async function updateStats() {
+            try {
+                const response = await fetch(`${API_BASE}/stats`);
+                const data = await response.json();
+                document.getElementById('totalResumes').textContent = data.total_resumes_indexed;
+                document.getElementById('totalAgents').textContent = data.available_agents;
+                statsGrid.style.display = 'grid';
+            } catch (error) {
+                console.error('Error fetching stats:', error);
+            }
+        }
+
+        // Clear conversation
+        clearBtn.addEventListener('click', () => {
+            resultsSection.classList.remove('active');
+            searchInput.value = '';
+            searchStatus.innerHTML = '';
+            showAlert('Conversation cleared', 'success', searchStatus);
+        });
+
+        // Utility functions
+        function showAlert(message, type, container) {
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-error';
+            const icon = type === 'success' ? '✅' : '❌';
+            container.innerHTML = `<div class="alert ${alertClass}">
+                <span>${icon}</span>
+                <span>${message}</span>
+            </div>`;
+            setTimeout(() => {
+                if (container === searchStatus) {
+                    container.innerHTML = '';
+                }
+            }, 5000);
+        }
+
+        function truncate(str, length) {
+            return str.length > length ? str.substring(0, length) + '...' : str;
+        }
+
+        // Initialize
+        updateStats();
+        
+        fetch(`${API_BASE}/health`)
+            .then(res => res.json())
+            .then(data => {
+                console.log('✅ API Connected:', data);
+                showAlert('System initialized successfully', 'success', searchStatus);
+            })
+            .catch(err => {
+                console.error('❌ API Connection Failed:', err);
+                showAlert('⚠️ API connection failed. Check if backend is running.', 'error', searchStatus);
+            });
+    </script>
+</body>
+</html>
