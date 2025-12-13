@@ -1,11 +1,3 @@
-# Install required packages:
-# pip install langgraph langchain langchain-core
-
-# Add these imports at the top of your existing code:
-from typing import TypedDict, Annotated
-from langgraph.graph import StateGraph, END
-from langgraph.checkpoint.memory import MemorySaver
-import operator
 from fastapi import FastAPI, UploadFile, File, Query
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -26,677 +18,1815 @@ from enum import Enum
 import re
 import json
 
-# ============================================================================
-# LANGGRAPH STATE DEFINITIONS
-# ============================================================================
+load_dotenv()
+API_KEY = os.getenv("GEMINI_API_KEY") or "AIzaSyCXf--84mjTCXxq_3QOQj2nvAaBnnnQs9Q"
 
-class ResumeProcessingState(TypedDict):
-    """State for resume upload workflow"""
+from typing import TypedDict, List, Dict, Optional
+import numpy as np
+
+class ResumeGraphState(TypedDict, total=False):
+    # upload pipeline
     file_path: str
     raw_text: str
     structured_text: str
     resume_id: int
-    embedding: Optional[np.ndarray]
-    status: str
-    error: Optional[str]
-    messages: Annotated[list, operator.add]
+    embedding: np.ndarray
 
-class ResumeSearchState(TypedDict):
-    """State for resume search workflow"""
+    # search pipeline
     query: str
-    top_k: Optional[int]
     query_data: Dict
     query_type: str
     all_resumes: List[Dict]
     filtered_ids: List[int]
-    search_results: List[tuple]
-    ranked_results: List[int]
-    final_results: Dict
-    status: str
-    error: Optional[str]
-    messages: Annotated[list, operator.add]
+    top_k: int
+    result: Dict
 
-# ============================================================================
-# LANGGRAPH WORKFLOW BUILDER
-# ============================================================================
 
-class LangGraphWorkflowBuilder:
-    """Builder class for creating LangGraph workflows"""
+class QueryType(Enum):
+    FILTER = "filter"
+    SEMANTIC = "semantic"
+    SUMMARY = "summary"
+    COMPARISON = "comparison"
+    META = "meta"
+    RANKING = "ranking"
+    LIST_NAMES = "list_names"
+    SUMMARY_ALL = "summary_all"
+    SUMMARY_BY_CATEGORY = "summary_by_category"
+
+@dataclass
+class ResumeData:
+    id: Optional[int] = None
+    raw_text: str = ""
+    structured_text: str = ""
+    fields: Dict[str, str] = None
+    embedding: Optional[np.ndarray] = None
     
-    def __init__(self, orchestrator):
-        self.orchestrator = orchestrator
-        
-    def build_resume_processing_workflow(self) -> StateGraph:
-        """Build workflow for processing resume uploads"""
-        
-        workflow = StateGraph(ResumeProcessingState)
-        
-        # Define nodes
-        def extract_text_node(state: ResumeProcessingState) -> ResumeProcessingState:
-            """Node: Extract text from PDF"""
-            try:
-                raw_text = self.orchestrator.extraction_agent.execute(state["file_path"])
-                return {
-                    **state,
-                    "raw_text": raw_text,
-                    "status": "text_extracted",
-                    "messages": ["PDF text extraction completed"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error extracting text: {str(e)}"]
-                }
-        
-        def structure_resume_node(state: ResumeProcessingState) -> ResumeProcessingState:
-            """Node: Structure resume with LLM"""
-            try:
-                structured_text = self.orchestrator.structuring_agent.execute(state["raw_text"])
-                return {
-                    **state,
-                    "structured_text": structured_text,
-                    "status": "structured",
-                    "messages": ["Resume structuring completed"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error structuring resume: {str(e)}"]
-                }
-        
-        def save_resume_node(state: ResumeProcessingState) -> ResumeProcessingState:
-            """Node: Save resume to storage"""
-            try:
-                resume_id = self.orchestrator.storage_agent.execute(state["structured_text"])
-                return {
-                    **state,
-                    "resume_id": resume_id,
-                    "status": "saved",
-                    "messages": [f"Resume saved with ID: {resume_id}"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error saving resume: {str(e)}"]
-                }
-        
-        def create_embedding_node(state: ResumeProcessingState) -> ResumeProcessingState:
-            """Node: Create and store embedding"""
-            try:
-                embedding = self.orchestrator.embedding_agent.execute(state["structured_text"])
-                self.orchestrator.vector_store_agent.execute(embedding, state["resume_id"])
-                return {
-                    **state,
-                    "embedding": embedding,
-                    "status": "completed",
-                    "messages": ["Embedding created and stored"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error creating embedding: {str(e)}"]
-                }
-        
-        def check_status(state: ResumeProcessingState) -> str:
-            """Conditional edge: Check if error occurred"""
-            return "error" if state["status"] == "error" else "continue"
-        
-        # Add nodes
-        workflow.add_node("extract_text", extract_text_node)
-        workflow.add_node("structure_resume", structure_resume_node)
-        workflow.add_node("save_resume", save_resume_node)
-        workflow.add_node("create_embedding", create_embedding_node)
-        
-        # Add edges
-        workflow.set_entry_point("extract_text")
-        workflow.add_conditional_edges(
-            "extract_text",
-            check_status,
-            {"continue": "structure_resume", "error": END}
-        )
-        workflow.add_conditional_edges(
-            "structure_resume",
-            check_status,
-            {"continue": "save_resume", "error": END}
-        )
-        workflow.add_conditional_edges(
-            "save_resume",
-            check_status,
-            {"continue": "create_embedding", "error": END}
-        )
-        workflow.add_edge("create_embedding", END)
-        
-        return workflow.compile()
+    def __post_init__(self):
+        if self.fields is None:
+            self.fields = {}
+
+
+
+
+
+
+
+
+
+
+class UniversalQueryAgent(BaseAgent):
+    """Enhanced query understanding agent with improved skill and institution detection"""
     
-    def build_search_workflow(self) -> StateGraph:
-        """Build workflow for resume search"""
+    def __init__(self, client: genai.Client):
+        super().__init__("UniversalQueryAgent")
+        self.client = client
+    
+    def execute(self, query: str) -> Dict:
+        self.log(f"Analyzing query: {query}")
         
-        workflow = StateGraph(ResumeSearchState)
-        
-        # Define nodes
-        def analyze_query_node(state: ResumeSearchState) -> ResumeSearchState:
-            """Node: Analyze query with UniversalQueryAgent"""
-            try:
-                query_data = self.orchestrator.query_agent.execute(state["query"])
-                query_type = query_data.get("query_type", "semantic")
-                
-                # Handle top_k
-                top_k = state.get("top_k")
-                if top_k is None:
-                    if query_data.get("top_k"):
-                        top_k = query_data["top_k"]
-                    else:
-                        top_k = 10000
-                elif query_data.get("top_k"):
-                    top_k = query_data["top_k"]
-                
-                return {
-                    **state,
-                    "query_data": query_data,
-                    "query_type": query_type,
-                    "top_k": top_k,
-                    "status": "query_analyzed",
-                    "messages": [f"Query analyzed as: {query_type}"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error analyzing query: {str(e)}"]
-                }
-        
-        def load_resumes_node(state: ResumeSearchState) -> ResumeSearchState:
-            """Node: Load all resumes"""
-            try:
-                all_resumes = self.orchestrator.storage_agent.load_all_resumes()
-                return {
-                    **state,
-                    "all_resumes": all_resumes,
-                    "status": "resumes_loaded",
-                    "messages": [f"Loaded {len(all_resumes)} resumes"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error loading resumes: {str(e)}"]
-                }
-        
-        def filter_resumes_node(state: ResumeSearchState) -> ResumeSearchState:
-            """Node: Apply filters"""
-            try:
-                filter_criteria = state["query_data"].get("filter_criteria", {})
-                filtered_ids = self.orchestrator.filter_agent.execute(
-                    state["all_resumes"], 
-                    filter_criteria
-                )
-                return {
-                    **state,
-                    "filtered_ids": filtered_ids,
-                    "status": "filtered",
-                    "messages": [f"Filtered to {len(filtered_ids)} resumes"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error filtering: {str(e)}"]
-                }
-        
-        def semantic_search_node(state: ResumeSearchState) -> ResumeSearchState:
-            """Node: Perform semantic search"""
-            try:
-                query_embedding = self.orchestrator.embedding_agent.execute(state["query"])
-                top_k = min(state["top_k"], 50) if state["top_k"] < 10000 else 50
-                search_results = self.orchestrator.vector_store_agent.search(
-                    query_embedding, 
-                    top_k
-                )
-                return {
-                    **state,
-                    "search_results": search_results,
-                    "status": "searched",
-                    "messages": [f"Semantic search returned {len(search_results)} results"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error in semantic search: {str(e)}"]
-                }
-        
-        def rank_results_node(state: ResumeSearchState) -> ResumeSearchState:
-            """Node: Rank results"""
-            try:
-                filter_criteria = state["query_data"].get("filter_criteria", {})
-                
-                if filter_criteria:
-                    filtered_ids = self.orchestrator.filter_agent.execute(
-                        state["all_resumes"],
-                        filter_criteria
-                    )
-                    candidate_resumes = [r for r in state["all_resumes"] if int(r["id"]) in filtered_ids]
-                else:
-                    candidate_resumes = state["all_resumes"]
-                
-                query_embedding = self.orchestrator.embedding_agent.execute(state["query"])
-                
-                results_dict = {}
-                for resume in candidate_resumes:
-                    rid = int(resume["id"])
-                    resume_embedding = self.orchestrator.embedding_agent.execute(resume["resume"])
-                    distance = np.linalg.norm(query_embedding - resume_embedding)
-                    results_dict[rid] = float(distance)
-                
-                top_k = state["top_k"] if state["top_k"] < 10000 else len(results_dict)
-                ranked_results = self.orchestrator.ranking_agent.execute(results_dict, top_k)
-                
-                return {
-                    **state,
-                    "ranked_results": ranked_results,
-                    "status": "ranked",
-                    "messages": [f"Ranked top {len(ranked_results)} results"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error ranking: {str(e)}"]
-                }
-        
-        def llm_processing_node(state: ResumeSearchState) -> ResumeSearchState:
-            """Node: Process with LLM for special queries"""
-            try:
-                result = self.orchestrator.llm_agent.execute(
-                    state["query_type"],
-                    state["all_resumes"],
-                    state["query_data"],
-                    state["query"]
-                )
-                return {
-                    **state,
-                    "final_results": result,
-                    "status": "completed",
-                    "messages": ["LLM processing completed"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error in LLM processing: {str(e)}"]
-                }
-        
-        def format_filter_results_node(state: ResumeSearchState) -> ResumeSearchState:
-            """Node: Format filter results"""
-            try:
-                top_k = state["top_k"]
-                filtered_ids = state["filtered_ids"]
-                
-                if top_k < 10000:
-                    filtered_ids = filtered_ids[:top_k]
-                
-                table_results = []
-                for row in state["all_resumes"]:
-                    rid = int(row["id"])
-                    if rid in filtered_ids:
-                        fields = self.orchestrator.parser_agent.execute(row["resume"])
-                        table_results.append({
-                            "ID": rid,
-                            "Name": fields.get("Name", ""),
-                            "Email": fields.get("Email", ""),
-                            "Phone": fields.get("Phone", ""),
-                            "Location": fields.get("Location", ""),
-                            "Gender": fields.get("Gender", ""),
-                            "Job_Title": fields.get("Job Title", ""),
-                            "Experience": fields.get("Experience (in years)", ""),
-                            "Last_Education": fields.get("Last Education", ""),
-                            "School_Name": fields.get("School Name", ""),
-                            "Skills": fields.get("Skills", ""),
-                            "Previous_Companies": fields.get("Previous Companies", ""),
-                            "Projects": fields.get("Projects", ""),
-                            "Certifications": fields.get("Certifications", ""),
-                            "Domain_Expertise": fields.get("Domain Expertise", ""),
-                            "Tools": fields.get("Tools", ""),
-                        })
-                
-                final_results = {
-                    "query_type": "filter",
-                    "query": state["query"],
-                    "filter_criteria": state["query_data"].get("filter_criteria", {}),
-                    "top_results": table_results,
-                    "total_matches": len(state["filtered_ids"]),
-                    "showing": len(table_results)
-                }
-                
-                return {
-                    **state,
-                    "final_results": final_results,
-                    "status": "completed",
-                    "messages": ["Filter results formatted"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error formatting results: {str(e)}"]
-                }
-        
-        def format_ranking_results_node(state: ResumeSearchState) -> ResumeSearchState:
-            """Node: Format ranking results"""
-            try:
-                table_results = []
-                for row in state["all_resumes"]:
-                    rid = int(row["id"])
-                    if rid in state["ranked_results"]:
-                        fields = self.orchestrator.parser_agent.execute(row["resume"])
-                        table_results.append({
-                            "ID": rid,
-                            "Rank": state["ranked_results"].index(rid) + 1,
-                            "Name": fields.get("Name", ""),
-                            "Email": fields.get("Email", ""),
-                            "Phone": fields.get("Phone", ""),
-                            "Location": fields.get("Location", ""),
-                            "Job_Title": fields.get("Job Title", ""),
-                            "Experience": fields.get("Experience (in years)", ""),
-                            "Last_Education": fields.get("Last Education", ""),
-                            "School_Name": fields.get("School Name", ""),
-                            "Skills": fields.get("Skills", ""),
-                            "Projects": fields.get("Projects", ""),
-                        })
-                
-                table_results.sort(key=lambda x: x["Rank"])
-                
-                final_results = {
-                    "query_type": "ranking",
-                    "query": state["query"],
-                    "filter_criteria": state["query_data"].get("filter_criteria", {}),
-                    "top_results": table_results,
-                    "total_candidates": len(state["all_resumes"]),
-                    "showing": len(table_results)
-                }
-                
-                return {
-                    **state,
-                    "final_results": final_results,
-                    "status": "completed",
-                    "messages": ["Ranking results formatted"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error formatting ranking results: {str(e)}"]
-                }
-        
-        def format_semantic_results_node(state: ResumeSearchState) -> ResumeSearchState:
-            """Node: Format semantic search results"""
-            try:
-                top_ids = [rid for rid, _ in state["search_results"]]
-                
-                table_results = []
-                for row in state["all_resumes"]:
-                    rid = int(row["id"])
-                    if rid in top_ids:
-                        fields = self.orchestrator.parser_agent.execute(row["resume"])
-                        table_results.append({
-                            "ID": rid,
-                            "Name": fields.get("Name", ""),
-                            "Email": fields.get("Email", ""),
-                            "Phone": fields.get("Phone", ""),
-                            "Location": fields.get("Location", ""),
-                            "Job_Title": fields.get("Job Title", ""),
-                            "Experience": fields.get("Experience (in years)", ""),
-                            "Last_Education": fields.get("Last Education", ""),
-                            "School_Name": fields.get("School Name", ""),
-                            "Skills": fields.get("Skills", ""),
-                            "Projects": fields.get("Projects", ""),
-                        })
-                
-                table_results.sort(key=lambda x: top_ids.index(x["ID"]))
-                
-                final_results = {
-                    "query_type": "semantic",
-                    "query": state["query"],
-                    "top_results": table_results,
-                    "showing": len(table_results)
-                }
-                
-                return {
-                    **state,
-                    "final_results": final_results,
-                    "status": "completed",
-                    "messages": ["Semantic results formatted"]
-                }
-            except Exception as e:
-                return {
-                    **state,
-                    "status": "error",
-                    "error": str(e),
-                    "messages": [f"Error formatting semantic results: {str(e)}"]
-                }
-        
-        def route_by_query_type(state: ResumeSearchState) -> str:
-            """Conditional edge: Route based on query type"""
-            if state["status"] == "error":
-                return "error"
+        prompt = f"""
+You are an advanced AI query parser for a resume search system. Analyze the user's query and extract ALL relevant information.
+
+**Query Types:**
+1. FILTER: Specific criteria-based search (skills, experience, education, location, etc.)
+2. SEMANTIC: Natural language description or vague requirements
+3. SUMMARY: Asking for resume summary or insights
+4. COMPARISON: Comparing two or more candidates
+5. META: Database statistics or overview questions
+6. RANKING: Asking for top/best matches
+7. LIST_NAMES: Asking to list all candidate names
+8. SUMMARY_ALL: Asking for summary of all resumes
+9. SUMMARY_BY_CATEGORY: Asking to summarize candidates by categories
+
+**Your Task:**
+Analyze the query and return a JSON with:
+- query_type: one of [filter, semantic, summary, comparison, meta, ranking, list_names, summary_all, summary_by_category]
+- filter_criteria: (if applicable) object with any of:
+  - experience_min: number or null
+  - experience_max: number or null
+  - experience_exact: number or null
+  - skills: array of required skills
+  - skill_operator: "AND" or "OR"
+  - education: degree name(s)
+  - location: location string or array
+  - job_title: role/position name
+  - company: company name(s)
+  - certifications: certification names
+  - projects: project keywords
+  - tools: software/tool names
+  - cgpa_min: minimum CGPA
+  - institution: college/university name or array
+  - graduation_year: year of graduation
+  - batch_year: same as graduation_year
+  - soft_skills: soft skill keywords
+  - gender: "male" or "female" (if specified)
+  - domain: domain expertise keywords
+- semantic_query: (if semantic) the natural language query
+- summary_target: (if summary) candidate name or "all"
+- comparison_targets: (if comparison) array of candidate names
+- meta_query: (if meta) what statistics are requested
+- category_type: (if summary_by_category) "experience", "location", "skills", "education", "institution"
+- top_k: how many results - ONLY set this if query explicitly mentions a number (e.g., "top 3", "best 5"). Otherwise DO NOT include top_k field at all.
+
+**CRITICAL TOP_K RULES:**
+- ONLY include top_k if the query explicitly mentions: "top X", "best X", "first X", "X candidates", "X profiles", "X resumes"
+- "Show candidates" → NO top_k (return all)
+- "Find engineers" → NO top_k (return all)
+- "List profiles" → NO top_k (return all)
+- "Top 5 candidates" → top_k: 5
+- "Best 3 profiles" → top_k: 3
+- "First 10 resumes" → top_k: 10
+- If no number is mentioned, DO NOT include top_k in the response
+
+**CRITICAL RULES:**
+
+**1. SKILL DETECTION (ALWAYS FILTER):**
+- Any query mentioning specific technologies/tools → FILTER query
+- "Who knows X" → filter with skills: ["X"]
+- "candidates with X and Y" → filter with skills: ["X", "Y"], skill_operator: "AND"
+- "X or Y" → filter with skills: ["X", "Y"], skill_operator: "OR"
+- "X + Y" → filter with skills: ["X", "Y"], skill_operator: "AND"
+- Plus sign always means AND
+- Common tech skills: Python, Java, JavaScript, React, Angular, AWS, FPGA, Verilog, SystemVerilog, RTL, VLSI, Machine Learning, AI, DevOps, Kafka, Microservices, etc.
+
+**2. EXPERIENCE LEVELS:**
+- "senior-level" or "senior" → experience_min: 5
+- "mid-level" → experience_min: 3, experience_max: 7
+- "junior" or "entry-level" → experience_min: 0, experience_max: 3
+- "freshers" or "fresher" → experience_exact: 0
+- "X+ years" or "X plus years" → experience_min: X
+- "X-Y years" → experience_min: X, experience_max: Y
+- "less than X" → experience_max: X
+- "X years" (exact) → experience_exact: X
+
+**3. INSTITUTION MATCHING:**
+- "IIT" matches: IIT, I.I.T, Indian Institute of Technology, IIT Delhi, IIT Bombay, etc.
+- "NIT" matches: NIT, National Institute of Technology, NIT Trichy, NIT Warangal, etc.
+- "BITS" matches: BITS, BITS Pilani, Birla Institute of Technology
+- "IIIT" matches: IIIT, IIIT Hyderabad, IIIT Bangalore, etc.
+- "IIT or NIT" → institution: ["IIT", "NIT"]
+- "IIT, NIT or BITS" → institution: ["IIT", "NIT", "BITS"]
+- "from IIT Delhi" → institution: "IIT Delhi"
+- "tier 1 colleges" → institution: "TIER1"
+- "premier institutions" → institution: "PREMIER"
+- "other colleges" → institution: "OTHER"
+
+**4. GRADUATION YEAR:**
+- "2022 batch" → graduation_year: 2022
+- "graduated in 2023" → graduation_year: 2023
+- "batch of 2021" → graduation_year: 2021
+- "recent graduates" → graduation_year: 2024 or 2023
+
+**5. LOCATION:**
+- "from Bangalore" → location: "Bangalore"
+- "in Bangalore" → location: "Bangalore"
+- "Bangalore or Delhi" → location: ["Bangalore", "Delhi"]
+
+**6. JOB TITLES:**
+- "FPGA Engineer" → job_title: "FPGA Engineer"
+- "RTL Design Engineer" → job_title: "RTL Design Engineer"
+- "senior engineers" → job_title: "engineer", experience_min: 5
+- Look for: engineer, developer, designer, architect, manager, analyst, scientist
+
+**7. TOOLS:**
+- "Vivado" → tools: "Vivado" OR skills: ["Vivado"]
+- "ModelSim or QuestaSim" → tools: ["ModelSim", "QuestaSim"]
+
+**8. PROJECTS:**
+- "Router 1x3 project" → projects: "Router 1x3"
+- "Neural Network projects" → projects: "Neural Network"
+
+**9. DOMAIN:**
+- "FPGA domain" → domain: "FPGA"
+- "Clean Room projects" → domain: "Clean Room"
+- "semiconductor domain" → domain: "semiconductor"
+
+**10. GENDER (Optional):**
+- "female candidates" → gender: "female"
+- "male candidates" → gender: "male"
+
+**11. NATURAL LANGUAGE CONVERSATIONAL PATTERNS:**
+- "Who's the best fit for X" → ranking query with job_title: X
+- "Any candidate from X with Y" → filter with location: X and appropriate criteria
+- "Do we have profiles..." → filter query
+- "Anyone with X experience" → filter with skills or experience
+- "Show me X" → filter query
+
+**IMPORTANT DECISION LOGIC:**
+- If query has ANY specific technology/tool/skill name → query_type MUST be "filter"
+- If query asks "who", "show", "find", "list" with criteria → "filter"
+- If query asks for "best", "top", "rank" → "ranking"
+- If query mentions candidate names → "summary" or "comparison"
+- If query asks about database stats → "meta"
+- Only use "semantic" if truly vague with NO specific criteria
+
+**Examples:**
+
+Query: "Show FPGA designers from Bangalore with 3+ years experience"
+{{"query_type": "filter", "filter_criteria": {{"skills": ["FPGA"], "job_title": "designer", "location": "Bangalore", "experience_min": 3}}, "top_k": 5}}
+
+Query: "Find RTL engineers with experience in Vivado and Questasim"
+{{"query_type": "filter", "filter_criteria": {{"job_title": "RTL engineer", "skills": ["Vivado", "Questasim"], "skill_operator": "AND"}}, "top_k": 5}}
+
+Query: "Find candidates skilled in Python and Machine Learning from IITs"
+{{"query_type": "filter", "filter_criteria": {{"skills": ["Python", "Machine Learning"], "skill_operator": "AND", "institution": "IIT"}}, "top_k": 5}}
+
+Query: "Show candidates for Sales Manager with experience in Clean Room projects"
+{{"query_type": "filter", "filter_criteria": {{"job_title": "Sales Manager", "projects": "Clean Room"}}, "top_k": 5}}
+
+Query: "List engineers with Verilog + SystemVerilog + AXI protocol experience"
+{{"query_type": "filter", "filter_criteria": {{"job_title": "engineer", "skills": ["Verilog", "SystemVerilog", "AXI protocol"], "skill_operator": "AND"}}, "top_k": 5}}
+
+Query: "Find candidates with FPGA + Neural Network projects"
+{{"query_type": "filter", "filter_criteria": {{"projects": ["FPGA", "Neural Network"], "skill_operator": "AND"}}, "top_k": 5}}
+
+Query: "Compare Akshat Kumar and Ayushi Tripathi"
+{{"query_type": "comparison", "comparison_targets": ["Akshat Kumar", "Ayushi Tripathi"]}}
+
+Query: "Summarize Abdul Moiz's resume"
+{{"query_type": "summary", "summary_target": "Abdul Moiz"}}
+
+Query: "Which candidate best fits the RTL Design Engineer role?"
+{{"query_type": "ranking", "filter_criteria": {{"job_title": "RTL Design Engineer"}}, "top_k": 1}}
+
+Query: "Generate top 3 profiles for FPGA Verification Engineer"
+{{"query_type": "ranking", "filter_criteria": {{"job_title": "FPGA Verification Engineer"}}, "top_k": 3}}
+
+Query: "Rank candidates by relevant experience for VLSI roles"
+{{"query_type": "ranking", "filter_criteria": {{"skills": ["VLSI"]}}, "top_k": 5}}
+
+Query: "Who's the best fit for a hardware design role?"
+{{"query_type": "ranking", "filter_criteria": {{"job_title": "hardware design"}}, "top_k": 1}}
+
+Query: "Any candidate from Gurgaon with 5+ years in Java backend?"
+{{"query_type": "filter", "filter_criteria": {{"location": "Gurgaon", "experience_min": 5, "skills": ["Java", "backend"], "skill_operator": "AND"}}, "top_k": 5}}
+
+Query: "Do we have profiles experienced in sales and marketing?"
+{{"query_type": "filter", "filter_criteria": {{"skills": ["sales", "marketing"], "skill_operator": "AND"}}, "top_k": 5}}
+
+Query: "Who has hands-on FPGA experience?"
+{{"query_type": "filter", "filter_criteria": {{"skills": ["FPGA"]}}, "top_k": 5}}
+
+Query: "Anyone with project management experience in semiconductor domain?"
+{{"query_type": "filter", "filter_criteria": {{"skills": ["project management"], "domain": "semiconductor"}}, "top_k": 5}}
+
+Query: "Show me female candidates with VLSI background"
+{{"query_type": "filter", "filter_criteria": {{"gender": "female", "skills": ["VLSI"]}}, "top_k": 5}}
+
+Query: "Summarize candidates by experience level: freshers, mid, senior"
+{{"query_type": "summary_by_category", "category_type": "experience"}}
+
+Query: "IIT or NIT graduates with 5+ years in Python"
+{{"query_type": "filter", "filter_criteria": {{"institution": ["IIT", "NIT"], "experience_min": 5, "skills": ["Python"]}}, "top_k": 5}}
+
+Query: "Find profiles from premier institutions with Machine Learning expertise"
+{{"query_type": "filter", "filter_criteria": {{"institution": "PREMIER", "skills": ["Machine Learning"]}}, "top_k": 5}}
+
+Now analyze this query:
+{query}
+
+REMEMBER: If the query mentions ANY specific technology, tool, or skill name, it MUST be a filter query!
+"""
+
+        try:
+            response = self.client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt
+            )
             
-            query_type = state["query_type"]
+            text = response.text.strip()
+            json_match = re.search(r'\{.*\}', text, re.DOTALL)
+            if json_match:
+                result = json.loads(json_match.group())
+                self.log(f"Parsed query type: {result.get('query_type')}")
+                self.log(f"Filter criteria: {result.get('filter_criteria')}")
+                return result
+            else:
+                self.log("Could not parse JSON, defaulting to semantic")
+                return {"query_type": "semantic", "semantic_query": query, "top_k": 5}
+        except Exception as e:
+            self.log(f"Error: {e}. Defaulting to semantic search")
+            traceback.print_exc()
+            return {"query_type": "semantic", "semantic_query": query, "top_k": 5}
+
+class AdvancedFilterAgent(BaseAgent):
+    """Enhanced filter agent with comprehensive multi-criteria filtering"""
+    
+    def __init__(self):
+        super().__init__("AdvancedFilterAgent")
+    
+    def execute(self, resumes: List[Dict], criteria: Dict) -> List[int]:
+        self.log(f"Filtering {len(resumes)} resumes with criteria: {criteria}")
+        
+        filtered_ids = []
+        
+        for resume in resumes:
+            try:
+                resume_id = int(resume["id"])
+                resume_text = resume["resume"]
+                
+                fields = self._parse_fields(resume_text)
+                
+                if self._matches_all_criteria(fields, resume_text, criteria):
+                    filtered_ids.append(resume_id)
+                
+            except Exception as e:
+                self.log(f"Error processing resume {resume.get('id')}: {e}")
+                continue
+        
+        self.log(f"Filtered to {len(filtered_ids)} resumes")
+        return filtered_ids
+    
+    def _parse_fields(self, resume_text: str) -> Dict[str, str]:
+        fields = {}
+        for line in resume_text.split("\n"):
+            if ":" in line:
+                key, value = line.split(":", 1)
+                fields[key.strip()] = value.strip()
+        return fields
+    
+    def _matches_all_criteria(self, fields: Dict[str, str], full_text: str, criteria: Dict) -> bool:
+        """Check if resume matches ALL criteria"""
+        
+        if not self._check_experience(fields, criteria):
+            return False
+        
+        if not self._check_education(fields, criteria):
+            return False
+        
+        if not self._check_skills(fields, full_text, criteria):
+            return False
+        
+        if not self._check_location(fields, criteria):
+            return False
+        
+        if not self._check_job_title(fields, criteria):
+            return False
+        
+        if not self._check_institution(fields, criteria):
+            return False
+        
+        if not self._check_company(fields, full_text, criteria):
+            return False
+        
+        if not self._check_projects(fields, full_text, criteria):
+            return False
+        
+        if not self._check_tools(fields, full_text, criteria):
+            return False
+        
+        if not self._check_certifications(fields, full_text, criteria):
+            return False
+        
+        if not self._check_cgpa(fields, criteria):
+            return False
+        
+        if not self._check_soft_skills(fields, full_text, criteria):
+            return False
+        
+        if not self._check_graduation_year(fields, criteria):
+            return False
+        
+        if not self._check_gender(fields, criteria):
+            return False
+        
+        if not self._check_domain(fields, full_text, criteria):
+            return False
+        
+        return True
+    
+    def _check_experience(self, fields: Dict, criteria: Dict) -> bool:
+        exp_str = fields.get("Experience (in years)", "")
+        exp_years = self._extract_years(exp_str)
+        
+        if criteria.get("experience_exact") is not None:
+            if exp_years is None or exp_years != float(criteria["experience_exact"]):
+                return False
+        
+        if criteria.get("experience_min") is not None:
+            if exp_years is None or exp_years < float(criteria["experience_min"]):
+                return False
+        
+        if criteria.get("experience_max") is not None:
+            if exp_years is None or exp_years > float(criteria["experience_max"]):
+                return False
+        
+        return True
+    
+    def _check_education(self, fields: Dict, criteria: Dict) -> bool:
+        if not criteria.get("education"):
+            return True
+        
+        education_field = (
+            fields.get("Last Education", "").lower()
+            + " "
+            + fields.get("Other Education", "").lower()
+        ).strip()
+        
+        edu_query = criteria["education"].strip()
+        
+        if edu_query == "ANY":
+            return bool(education_field)
+        elif edu_query == "MASTERS":
+            masters_keywords = ["mtech", "m.tech", "mba", "msc", "m.sc", "master", "m tech", "m sc"]
+            return any(kw in education_field for kw in masters_keywords)
+        elif edu_query == "ENGINEERING":
+            eng_keywords = ["btech", "b.tech", "b.e", "mtech", "m.tech", "engineering", "b tech", "m tech"]
+            return any(kw in education_field for kw in eng_keywords)
+        elif " OR " in edu_query:
+            degrees = [d.strip().lower() for d in edu_query.split(" OR ")]
+            return any(self._match_degree(deg, education_field) for deg in degrees)
+        else:
+            return self._match_degree(edu_query.lower(), education_field)
+    
+    def _match_degree(self, degree: str, education_text: str) -> bool:
+        degree_synonyms = {
+            "b.tech": ["btech", "b.tech", "b tech", "bachelor of technology"],
+            "b.e": ["b.e", "be", "b e", "bachelor of engineering"],
+            "m.tech": ["mtech", "m.tech", "m tech", "master of technology"],
+            "mba": ["mba", "master of business administration", "m.b.a"],
+            "msc": ["msc", "m.sc", "m sc", "master of science"],
+            "bsc": ["bsc", "b.sc", "b sc", "bachelor of science"],
+            "phd": ["phd", "ph.d", "doctor of philosophy", "doctorate"],
+        }
+        
+        degree_clean = degree.replace(".", "").replace(" ", "")
+        synonyms = degree_synonyms.get(degree, [degree, degree_clean])
+        
+        return any(syn in education_text for syn in synonyms)
+    
+    def _check_skills(self, fields: Dict, full_text: str, criteria: Dict) -> bool:
+        if not criteria.get("skills") or len(criteria["skills"]) == 0:
+            return True
+        
+        search_text = " ".join([
+            fields.get("Skills", ""),
+            fields.get("Job Title", ""),
+            fields.get("Projects", ""),
+            fields.get("Tools", ""),
+            fields.get("Domain Expertise", ""),
+            full_text
+        ]).lower()
+        
+        skill_operator = criteria.get("skill_operator", "AND")
+        
+        def skill_matches(skill: str, text: str) -> bool:
+            skill_lower = skill.lower().strip()
             
-            if query_type == "filter":
-                return "filter"
-            elif query_type == "ranking":
-                return "ranking"
-            elif query_type == "semantic":
-                return "semantic"
-            else:  # summary, comparison, meta, list_names, summary_all, summary_by_category
-                return "llm"
-        
-        # Add nodes
-        workflow.add_node("analyze_query", analyze_query_node)
-        workflow.add_node("load_resumes", load_resumes_node)
-        workflow.add_node("filter_resumes", filter_resumes_node)
-        workflow.add_node("semantic_search", semantic_search_node)
-        workflow.add_node("rank_results", rank_results_node)
-        workflow.add_node("llm_processing", llm_processing_node)
-        workflow.add_node("format_filter_results", format_filter_results_node)
-        workflow.add_node("format_ranking_results", format_ranking_results_node)
-        workflow.add_node("format_semantic_results", format_semantic_results_node)
-        
-        # Add edges
-        workflow.set_entry_point("analyze_query")
-        workflow.add_edge("analyze_query", "load_resumes")
-        workflow.add_conditional_edges(
-            "load_resumes",
-            route_by_query_type,
-            {
-                "filter": "filter_resumes",
-                "ranking": "rank_results",
-                "semantic": "semantic_search",
-                "llm": "llm_processing",
-                "error": END
+            skill_variations = {
+                "java": ["java", "java8", "java 8", "java11", "core java"],
+                "python": ["python", "python3", "python 3"],
+                "javascript": ["javascript", "js", "java script"],
+                "react": ["react", "reactjs", "react.js"],
+                "angular": ["angular", "angularjs"],
+                "machine learning": ["ml", "machine learning", "machinelearning"],
+                "deep learning": ["dl", "deep learning"],
+                "fpga": ["fpga", "fpga design", "field programmable"],
+                "rtl": ["rtl", "rtl design", "register transfer"],
+                "verilog": ["verilog", "system verilog", "systemverilog"],
+                "systemverilog": ["systemverilog", "system verilog"],
+                "vlsi": ["vlsi", "vlsi design"],
+                "pcb": ["pcb", "pcb design", "printed circuit"],
+                "aws": ["aws", "amazon web services"],
+                "azure": ["azure", "microsoft azure", "azure cloud"],
+                "spring boot": ["spring boot", "springboot"],
+                "mongodb": ["mongodb", "mongo db", "mongo"],
+                "kafka": ["kafka", "apache kafka"],
+                "spark": ["spark", "apache spark"],
+                "microservices": ["microservices", "micro services", "microservice"],
+                "vivado": ["vivado", "xilinx vivado"],
+                "modelsim": ["modelsim", "mentor modelsim", "questasim"],
+                "questasim": ["questasim", "questa sim", "modelsim"],
+                "ise": ["ise", "xilinx ise"],
+                "axi": ["axi", "axi protocol", "axi bus"],
+                "neural network": ["neural network", "neural networks", "nn"],
+                "sales": ["sales", "selling", "business development"],
+                "marketing": ["marketing", "market"],
+                "backend": ["backend", "back-end", "back end"],
+                "frontend": ["frontend", "front-end", "front end"],
+                "generative ai": ["generative ai", "gen ai", "genai", "generative artificial intelligence"],
+                "langchain": ["langchain", "lang chain"],
+                "rag": ["rag", "retrieval augmented generation"],
+                "chatbot": ["chatbot", "chat bot", "conversational ai"],
+                "cloud": ["cloud", "cloud computing"],
+                "docker": ["docker", "containerization"],
+                "node.js": ["nodejs", "node.js", "node js"],
+                "postgresql": ["postgresql", "postgres", "psql"],
+                "typescript": ["typescript", "ts"],
+                "it hardware": ["it hardware", "hardware", "computer hardware"],
+                "automation": ["automation", "automated", "automate"],
+                "recommendation": ["recommendation", "recommender", "recommendations"],
             }
-        )
-        workflow.add_edge("filter_resumes", "format_filter_results")
-        workflow.add_edge("rank_results", "format_ranking_results")
-        workflow.add_edge("semantic_search", "format_semantic_results")
-        workflow.add_edge("format_filter_results", END)
-        workflow.add_edge("format_ranking_results", END)
-        workflow.add_edge("format_semantic_results", END)
-        workflow.add_edge("llm_processing", END)
+            
+            if skill_lower in text:
+                return True
+            
+            variations_to_check = skill_variations.get(skill_lower, [skill_lower])
+            
+            for variation in variations_to_check:
+                if variation in text:
+                    return True
+            
+            pattern = r'\b' + re.escape(skill_lower) + r'\b'
+            if re.search(pattern, text, re.IGNORECASE):
+                return True
+            
+            return False
         
-        return workflow.compile()
-
-# ============================================================================
-# ENHANCED ORCHESTRATOR WITH LANGGRAPH
-# ============================================================================
-
-# Add this method to your existing ResumeSystemOrchestrator class:
-
-def _add_langgraph_support(self):
-    """Add LangGraph workflow support to orchestrator"""
-    self.workflow_builder = LangGraphWorkflowBuilder(self)
-    self.upload_workflow = self.workflow_builder.build_resume_processing_workflow()
-    self.search_workflow = self.workflow_builder.build_search_workflow()
-    print("[ORCHESTRATOR] LangGraph workflows initialized")
-
-def process_resume_with_langgraph(self, file_path: str) -> Dict:
-    """Process resume using LangGraph workflow"""
-    print("\n[ORCHESTRATOR] Starting LangGraph resume processing pipeline")
+        if skill_operator == "AND":
+            return all(skill_matches(skill, search_text) for skill in criteria["skills"])
+        elif skill_operator == "OR":
+            return any(skill_matches(skill, search_text) for skill in criteria["skills"])
+        else:
+            return True
     
-    initial_state = {
-        "file_path": file_path,
-        "raw_text": "",
-        "structured_text": "",
-        "resume_id": 0,
-        "embedding": None,
-        "status": "started",
-        "error": None,
-        "messages": []
-    }
+    def _check_location(self, fields: Dict, criteria: Dict) -> bool:
+        if not criteria.get("location"):
+            return True
+        
+        location_str = fields.get("Location", "").lower()
+        
+        if isinstance(criteria["location"], list):
+            return any(loc.lower() in location_str for loc in criteria["location"])
+        else:
+            return criteria["location"].lower() in location_str
     
-    # Execute workflow
-    final_state = self.upload_workflow.invoke(initial_state)
+    def _check_job_title(self, fields: Dict, criteria: Dict) -> bool:
+        if not criteria.get("job_title"):
+            return True
+        
+        job_title_str = (
+            fields.get("Job Title", "") + " " + 
+            fields.get("Previous Companies", "")
+        ).lower()
+        
+        required_title = criteria["job_title"].lower().strip()
+        
+        if required_title in job_title_str:
+            return True
+        
+        title_variations = {
+            "engineer": ["engineer", "engineering", "engg"],
+            "developer": ["developer", "development", "dev"],
+            "designer": ["designer", "design"],
+            "architect": ["architect", "architecture"],
+            "manager": ["manager", "management", "mgr"],
+            "analyst": ["analyst", "analysis"],
+            "scientist": ["scientist", "science"],
+            "lead": ["lead", "tech lead", "technical lead", "team lead"],
+            "head": ["head", "head of", "department head"],
+            "verification": ["verification", "verify", "validator"],
+        }
+        
+        variations = title_variations.get(required_title, [required_title])
+        return any(var in job_title_str for var in variations)
     
-    print(f"[ORCHESTRATOR] LangGraph pipeline complete")
-    print(f"[ORCHESTRATOR] Status: {final_state['status']}")
-    print(f"[ORCHESTRATOR] Messages: {final_state['messages']}")
+    def _check_institution(self, fields: Dict, criteria: Dict) -> bool:
+        if not criteria.get("institution"):
+            return True
+        
+        school_str = (
+            fields.get("School Name", "") + " " +
+            fields.get("Last Education", "") + " " +
+            fields.get("Other Education", "")
+        ).lower()
+        
+        institution_query = criteria["institution"]
+        
+        if isinstance(institution_query, list):
+            return any(self._match_institution(inst, school_str) for inst in institution_query)
+        else:
+            return self._match_institution(institution_query, school_str)
     
-    if final_state["status"] == "error":
-        raise RuntimeError(final_state["error"])
+    def _match_institution(self, institution: str, school_text: str) -> bool:
+        """Enhanced institution matching with comprehensive patterns"""
+        institution_lower = institution.lower().strip()
+        
+        if institution_lower == "tier1" or institution_lower == "premier":
+            tier1_keywords = [
+                "iit", "indian institute of technology",
+                "nit", "national institute of technology",
+                "bits", "birla institute of technology",
+                "iiit", "indian institute of information technology",
+                "iisc", "indian institute of science",
+                "dtu", "delhi technological university",
+                "nsit", "ict"
+            ]
+            return any(kw in school_text for kw in tier1_keywords)
+        
+        if institution_lower == "top_engineering":
+            eng_keywords = [
+                "iit", "nit", "bits", "iiit", "iisc", "dtu", "nsit",
+                "engineering college", "institute of technology"
+            ]
+            return any(kw in school_text for kw in eng_keywords)
+        
+        if institution_lower == "other":
+            tier1_keywords = ["iit", "nit", "bits", "iiit", "iisc", "dtu", "nsit"]
+            has_education = bool(school_text.strip())
+            is_tier1 = any(kw in school_text for kw in tier1_keywords)
+            return has_education and not is_tier1
+        
+        if institution_lower == "iit":
+            iit_variants = [
+                "iit", "i.i.t", "i i t", "indian institute of technology",
+                "iit delhi", "iit bombay", "iit madras", "iit kanpur",
+                "iit kharagpur", "iit roorkee", "iit guwahati",
+                "iit hyderabad", "iit indore", "iit bhubaneswar"
+            ]
+            return any(variant in school_text for variant in iit_variants)
+        
+        if institution_lower == "nit":
+            nit_variants = [
+                "nit", "n.i.t", "national institute of technology",
+                "nit trichy", "nit warangal", "nit surathkal",
+                "nit rourkela", "nit calicut", "nit durgapur"
+            ]
+            return any(variant in school_text for variant in nit_variants)
+        
+        if institution_lower == "bits":
+            bits_variants = [
+                "bits", "b.i.t.s", "birla institute of technology",
+                "bits pilani", "bits goa", "bits hyderabad"
+            ]
+            return any(variant in school_text for variant in bits_variants)
+        
+        if institution_lower == "iiit":
+            iiit_variants = [
+                "iiit", "i.i.i.t", "iiit hyderabad", "iiit bangalore",
+                "iiit delhi", "iiit allahabad",
+                "indian institute of information technology"
+            ]
+            return any(variant in school_text for variant in iiit_variants)
+        
+        if institution_lower == "iisc":
+            iisc_variants = [
+                "iisc", "i.i.sc", "iisc bangalore",
+                "indian institute of science"
+            ]
+            return any(variant in school_text for variant in iisc_variants)
+        
+        if institution_lower == "dtu":
+            dtu_variants = [
+                "dtu", "d.t.u", "delhi technological university",
+                "delhi college of engineering", "dce"
+            ]
+            return any(variant in school_text for variant in dtu_variants)
+        
+        institution_normalized = institution_lower.replace(".", "").replace("-", " ")
+        text_normalized = school_text.replace(".", "").replace("-", " ")
+        
+        if institution_normalized in text_normalized:
+            return True
+        
+        if len(institution_lower) <= 10:
+            pattern = r'\b' + re.escape(institution_lower) + r'\b'
+            if re.search(pattern, school_text, re.IGNORECASE):
+                return True
+        
+        return False
+    
+    def _check_company(self, fields: Dict, full_text: str, criteria: Dict) -> bool:
+        if not criteria.get("company"):
+            return True
+        
+        company_str = (
+            fields.get("Previous Companies", "") + " " + 
+            fields.get("School Name", "") + " " +  # Sometimes training institutes appear here
+            full_text
+        ).lower()
+        
+        required_company = criteria["company"].lower()
+        
+        # Handle special keywords
+        company_keywords = {
+            "microsoft": ["microsoft", "msft"],
+            "maven silicon": ["maven silicon", "maven", "mavensilicon"],
+            "startup": ["startup", "start-up", "start up"],
+            "product": ["product company", "product-based", "product based"],
+        }
+        
+        # Check if it's a special keyword
+        keywords = company_keywords.get(required_company, [required_company])
+        
+        if isinstance(criteria["company"], list):
+            return any(comp.lower() in company_str for comp in criteria["company"])
+        else:
+            return any(kw in company_str for kw in keywords)
+    
+    def _check_projects(self, fields: Dict, full_text: str, criteria: Dict) -> bool:
+        if not criteria.get("projects"):
+            return True
+        
+        projects_str = (
+            fields.get("Projects", "") + " " + 
+            fields.get("Skills", "") + " " +  # Sometimes projects mentioned in skills
+            full_text
+        ).lower()
+        
+        # Project keywords and variations
+        project_variations = {
+            "rag": ["rag", "retrieval augmented generation", "retrieval-augmented"],
+            "chatbot": ["chatbot", "chat bot", "conversational ai", "chat application"],
+            "langchain": ["langchain", "lang chain"],
+            "recommendation": ["recommendation system", "recommender system", "recommendation engine"],
+        }
+        
+        if isinstance(criteria["projects"], list):
+            operator = criteria.get("skill_operator", "AND")
+            
+            def project_matches(project: str) -> bool:
+                project_lower = project.lower()
+                # Check variations
+                variations = project_variations.get(project_lower, [project_lower])
+                return any(var in projects_str for var in variations)
+            
+            if operator == "AND":
+                return all(project_matches(proj) for proj in criteria["projects"])
+            else:
+                return any(project_matches(proj) for proj in criteria["projects"])
+        else:
+            required_project = criteria["projects"].lower()
+            variations = project_variations.get(required_project, [required_project])
+            return any(var in projects_str for var in variations)
+    
+    def _check_tools(self, fields: Dict, full_text: str, criteria: Dict) -> bool:
+        if not criteria.get("tools"):
+            return True
+        
+        tools_str = (fields.get("Skills", "") + " " + fields.get("Tools", "") + " " + full_text).lower()
+        
+        if isinstance(criteria["tools"], list):
+            return any(tool.lower() in tools_str for tool in criteria["tools"])
+        else:
+            return criteria["tools"].lower() in tools_str
+    
+    def _check_certifications(self, fields: Dict, full_text: str, criteria: Dict) -> bool:
+        if not criteria.get("certifications"):
+            return True
+        
+        cert_str = (
+            fields.get("Certifications", "") + " " + 
+            fields.get("Skills", "") + " " +  # Certifications sometimes in skills
+            full_text
+        ).lower()
+        
+        # Certification variations
+        cert_variations = {
+            "azure": ["azure", "microsoft azure", "azure certification", "az-"],
+            "aws": ["aws", "amazon web services", "aws certified"],
+            "google cloud": ["gcp", "google cloud", "google cloud platform"],
+        }
+        
+        required_cert = criteria["certifications"].lower() if isinstance(criteria["certifications"], str) else criteria["certifications"][0].lower()
+        
+        # Check variations
+        variations = cert_variations.get(required_cert, [required_cert])
+        
+        if isinstance(criteria["certifications"], list):
+            return any(any(var in cert_str for var in cert_variations.get(cert.lower(), [cert.lower()])) for cert in criteria["certifications"])
+        else:
+            return any(var in cert_str for var in variations)
+    
+    def _check_cgpa(self, fields: Dict, criteria: Dict) -> bool:
+        if criteria.get("cgpa_min") is None:
+            return True
+        
+        education_text = fields.get("Last Education", "") + " " + fields.get("Other Education", "")
+        cgpa_match = re.search(r'(\d+\.?\d*)\s*(cgpa|gpa)', education_text.lower())
+        
+        if cgpa_match:
+            cgpa = float(cgpa_match.group(1))
+            return cgpa >= float(criteria["cgpa_min"])
+        
+        return False
+    
+    def _check_soft_skills(self, fields: Dict, full_text: str, criteria: Dict) -> bool:
+        if not criteria.get("soft_skills"):
+            return True
+        
+        soft_skills_str = fields.get("Soft Skills", "").lower() + " " + full_text.lower()
+        
+        if isinstance(criteria["soft_skills"], list):
+            return any(skill.lower() in soft_skills_str for skill in criteria["soft_skills"])
+        else:
+            return criteria["soft_skills"].lower() in soft_skills_str
+    
+    def _check_graduation_year(self, fields: Dict, criteria: Dict) -> bool:
+        if not criteria.get("graduation_year") and not criteria.get("batch_year"):
+            return True
+        
+        target_year = criteria.get("graduation_year") or criteria.get("batch_year")
+        
+        education_text = (
+            fields.get("Last Education", "") + " " + 
+            fields.get("Other Education", "") + " " +
+            fields.get("DOB", "")
+        )
+        
+        year_pattern = r'\b(20\d{2})\b'
+        found_years = re.findall(year_pattern, education_text)
+        
+        if found_years:
+            found_years_int = [int(year) for year in found_years]
+            max_year = max(found_years_int)
+            
+            if int(target_year) == max_year or int(target_year) in found_years_int:
+                return True
+        
+        return False
+    
+    def _check_gender(self, fields: Dict, criteria: Dict) -> bool:
+        if not criteria.get("gender"):
+            return True
+        
+        gender_field = fields.get("Gender", "").lower().strip()
+        required_gender = criteria["gender"].lower().strip()
+        
+        gender_synonyms = {
+            "male": ["male", "m", "man"],
+            "female": ["female", "f", "woman"],
+        }
+        
+        synonyms = gender_synonyms.get(required_gender, [required_gender])
+        return any(syn in gender_field for syn in synonyms)
+    
+    def _check_domain(self, fields: Dict, full_text: str, criteria: Dict) -> bool:
+        if not criteria.get("domain"):
+            return True
+        
+        domain_str = (
+            fields.get("Domain Expertise", "") + " " +
+            fields.get("Projects", "") + " " +
+            fields.get("Skills", "") + " " +
+            full_text
+        ).lower()
+        
+        if isinstance(criteria["domain"], list):
+            return any(dom.lower() in domain_str for dom in criteria["domain"])
+        else:
+            return criteria["domain"].lower() in domain_str
+    
+    def _extract_years(self, exp_str: str) -> Optional[float]:
+        if not exp_str:
+            return None
+        
+        exp_str = exp_str.lower().strip()
+        
+        if "fresher" in exp_str or exp_str == "0":
+            return 0.0
+        
+        match = re.search(r'(\d+(?:\.\d+)?)', exp_str)
+        if match:
+            return float(match.group(1))
+        
+        return None
+
+class LLMAgent(BaseAgent):
+    """Agent for handling summary, comparison, meta, and special queries using LLM"""
+    
+    def __init__(self, client: genai.Client):
+        super().__init__("LLMAgent")
+        self.client = client
+    
+    def execute(self, query_type: str, resumes: List[Dict], query_data: Dict, query: str) -> Dict:
+        self.log(f"Handling {query_type} query")
+        
+        if query_type == "summary":
+            return self._handle_summary(resumes, query_data, query)
+        elif query_type == "comparison":
+            return self._handle_comparison(resumes, query_data, query)
+        elif query_type == "meta":
+            return self._handle_meta(resumes, query_data, query)
+        elif query_type == "list_names":
+            return self._handle_list_names(resumes)
+        elif query_type == "summary_all":
+            return self._handle_summary_all(resumes, query)
+        elif query_type == "summary_by_category":
+            return self._handle_summary_by_category(resumes, query_data, query)
+        else:
+            return {"error": f"Unsupported query type: {query_type}"}
+    
+    def _handle_list_names(self, resumes: List[Dict]) -> Dict:
+        self.log("Listing all candidate names")
+        
+        candidates = []
+        for resume in resumes:
+            try:
+                fields = {}
+                for line in resume["resume"].split("\n"):
+                    if ":" in line:
+                        key, value = line.split(":", 1)
+                        fields[key.strip()] = value.strip()
+                
+                name = fields.get("Name", "").strip()
+                if name:
+                    candidates.append({
+                        "id": int(resume["id"]),
+                        "name": name,
+                        "email": fields.get("Email", ""),
+                        "phone": fields.get("Phone", ""),
+                        "job_title": fields.get("Job Title", ""),
+                        "experience": fields.get("Experience (in years)", ""),
+                        "location": fields.get("Location", "")
+                    })
+            except Exception as e:
+                self.log(f"Error parsing resume {resume.get('id')}: {e}")
+                continue
+        
+        return {
+            "query_type": "list_names",
+            "total_candidates": len(candidates),
+            "candidates": candidates
+        }
+    
+    def _handle_summary_all(self, resumes: List[Dict], query: str) -> Dict:
+        self.log("Generating summary for all resumes")
+        
+        if not resumes:
+            return {
+                "query_type": "summary_all",
+                "summary": "No resumes found in the database."
+            }
+        
+        all_fields = []
+        for resume in resumes:
+            fields = {}
+            for line in resume["resume"].split("\n"):
+                if ":" in line:
+                    key, value = line.split(":", 1)
+                    fields[key.strip()] = value.strip()
+            all_fields.append(fields)
+        
+        summary_data = {
+            "total_resumes": len(resumes),
+            "sample_resumes": [resume["resume"][:800] for resume in resumes[:5]]
+        }
+        
+        prompt = f"""
+Based on the resume database, provide a comprehensive summary addressing: "{query}"
+
+Database Statistics:
+- Total Resumes: {summary_data['total_resumes']}
+
+Sample Resumes (first 5):
+{chr(10).join(['---' + chr(10) + resume for resume in summary_data['sample_resumes']])}
+
+Provide a detailed summary covering:
+1. Total number of candidates
+2. Common job titles/roles
+3. Average experience levels
+4. Key skills represented
+5. Educational backgrounds
+6. Geographic distribution (if available)
+7. Notable patterns or insights
+
+Format the summary in clear sections.
+"""
+        
+        try:
+            response = self.client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt
+            )
+            
+            return {
+                "query_type": "summary_all",
+                "total_resumes": len(resumes),
+                "summary": response.text.strip()
+            }
+        except Exception as e:
+            self.log(f"Error generating summary: {e}")
+            return {"query_type": "summary_all", "error": str(e)}
+    
+    def _handle_summary_by_category(self, resumes: List[Dict], query_data: Dict, query: str) -> Dict:
+        self.log("Generating category-based summary")
+        
+        category_type = query_data.get("category_type", "experience")
+        
+        if not resumes:
+            return {
+                "query_type": "summary_by_category",
+                "category_type": category_type,
+                "summary": "No resumes found in the database."
+            }
+        
+        all_fields = []
+        for resume in resumes:
+            fields = {}
+            for line in resume["resume"].split("\n"):
+                if ":" in line:
+                    key, value = line.split(":", 1)
+                    fields[key.strip()] = value.strip()
+            all_fields.append(fields)
+        
+        if category_type == "experience":
+            categories = self._categorize_by_experience(all_fields)
+        elif category_type == "location":
+            categories = self._categorize_by_location(all_fields)
+        elif category_type == "skills":
+            categories = self._categorize_by_skills(all_fields)
+        elif category_type == "education":
+            categories = self._categorize_by_education(all_fields)
+        elif category_type == "institution":
+            categories = self._categorize_by_institution(all_fields)
+        else:
+            categories = {"Unknown": len(all_fields)}
+        
+        prompt = f"""
+Based on the resume database, provide a summary categorized by {category_type}.
+
+Query: "{query}"
+
+Categorization Results:
+{json.dumps(categories, indent=2)}
+
+Total Resumes: {len(resumes)}
+
+Provide a clear, structured summary explaining:
+1. Distribution across categories
+2. Key insights for each category
+3. Notable patterns or trends
+4. Recommendations if applicable
+
+Format with clear sections and bullet points.
+"""
+        
+        try:
+            response = self.client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt
+            )
+            
+            return {
+                "query_type": "summary_by_category",
+                "category_type": category_type,
+                "categories": categories,
+                "total_resumes": len(resumes),
+                "summary": response.text.strip()
+            }
+        except Exception as e:
+            self.log(f"Error generating category summary: {e}")
+            return {
+                "query_type": "summary_by_category",
+                "category_type": category_type,
+                "categories": categories,
+                "error": str(e)
+            }
+    
+    def _categorize_by_experience(self, all_fields: List[Dict]) -> Dict:
+        categories = {
+            "Freshers (0 years)": [],
+            "Junior (0-3 years)": [],
+            "Mid-level (3-7 years)": [],
+            "Senior (7+ years)": []
+        }
+        
+        for fields in all_fields:
+            exp_str = fields.get("Experience (in years)", "")
+            name = fields.get("Name", "Unknown")
+            
+            match = re.search(r'(\d+(?:\.\d+)?)', exp_str)
+            if match:
+                exp_years = float(match.group(1))
+            elif "fresher" in exp_str.lower():
+                exp_years = 0
+            else:
+                continue
+            
+            if exp_years == 0:
+                categories["Freshers (0 years)"].append(name)
+            elif exp_years <= 3:
+                categories["Junior (0-3 years)"].append(name)
+            elif exp_years <= 7:
+                categories["Mid-level (3-7 years)"].append(name)
+            else:
+                categories["Senior (7+ years)"].append(name)
+        
+        result = {}
+        for category, names in categories.items():
+            result[category] = {
+                "count": len(names),
+                "candidates": names[:10]
+            }
+        
+        return result
+    
+    def _categorize_by_location(self, all_fields: List[Dict]) -> Dict:
+        location_map = {}
+        
+        for fields in all_fields:
+            location = fields.get("Location", "Unknown").strip()
+            name = fields.get("Name", "Unknown")
+            
+            if not location or location == "Unknown":
+                location = "Not Specified"
+            
+            if location not in location_map:
+                location_map[location] = []
+            location_map[location].append(name)
+        
+        result = {}
+        for location, names in location_map.items():
+            result[location] = {
+                "count": len(names),
+                "candidates": names[:10]
+            }
+        
+        return result
+    
+    def _categorize_by_skills(self, all_fields: List[Dict]) -> Dict:
+        skill_categories = {
+            "Python": [],
+            "Java": [],
+            "JavaScript/React": [],
+            "FPGA/VLSI": [],
+            "Machine Learning/AI": [],
+            "DevOps/Cloud": [],
+            "Data Engineering": [],
+            "Other": []
+        }
+        
+        for fields in all_fields:
+            skills_str = fields.get("Skills", "").lower()
+            name = fields.get("Name", "Unknown")
+            
+            categorized = False
+            
+            if "python" in skills_str:
+                skill_categories["Python"].append(name)
+                categorized = True
+            if "java" in skills_str and "javascript" not in skills_str:
+                skill_categories["Java"].append(name)
+                categorized = True
+            if "javascript" in skills_str or "react" in skills_str:
+                skill_categories["JavaScript/React"].append(name)
+                categorized = True
+            if "fpga" in skills_str or "vlsi" in skills_str:
+                skill_categories["FPGA/VLSI"].append(name)
+                categorized = True
+            if "machine learning" in skills_str or "ml" in skills_str or "ai" in skills_str:
+                skill_categories["Machine Learning/AI"].append(name)
+                categorized = True
+            if "devops" in skills_str or "aws" in skills_str or "cloud" in skills_str:
+                skill_categories["DevOps/Cloud"].append(name)
+                categorized = True
+            if "data engineering" in skills_str or "kafka" in skills_str or "spark" in skills_str:
+                skill_categories["Data Engineering"].append(name)
+                categorized = True
+            
+            if not categorized:
+                skill_categories["Other"].append(name)
+        
+        result = {}
+        for skill, names in skill_categories.items():
+            if len(names) > 0:
+                result[skill] = {
+                    "count": len(names),
+                    "candidates": names[:10]
+                }
+        
+        return result
+    
+    def _categorize_by_education(self, all_fields: List[Dict]) -> Dict:
+        edu_categories = {
+            "B.Tech/B.E": [],
+            "M.Tech/M.E": [],
+            "MBA": [],
+            "B.Sc/M.Sc": [],
+            "PhD": [],
+            "Other": []
+        }
+        
+        for fields in all_fields:
+            edu_str = fields.get("Last Education", "").lower() + " " + fields.get("Other Education", "").lower()
+            name = fields.get("Name", "Unknown")
+            
+            if "b.tech" in edu_str or "btech" in edu_str or "b.e" in edu_str:
+                edu_categories["B.Tech/B.E"].append(name)
+            elif "m.tech" in edu_str or "mtech" in edu_str or "m.e" in edu_str:
+                edu_categories["M.Tech/M.E"].append(name)
+            elif "mba" in edu_str:
+                edu_categories["MBA"].append(name)
+            elif "b.sc" in edu_str or "m.sc" in edu_str or "bsc" in edu_str or "msc" in edu_str:
+                edu_categories["B.Sc/M.Sc"].append(name)
+            elif "phd" in edu_str or "ph.d" in edu_str:
+                edu_categories["PhD"].append(name)
+            else:
+                edu_categories["Other"].append(name)
+        
+        result = {}
+        for edu, names in edu_categories.items():
+            if len(names) > 0:
+                result[edu] = {
+                    "count": len(names),
+                    "candidates": names[:10]
+                }
+        
+        return result
+    
+    def _categorize_by_institution(self, all_fields: List[Dict]) -> Dict:
+        inst_categories = {
+            "IIT": [],
+            "NIT": [],
+            "BITS": [],
+            "IIIT": [],
+            "Other Premier": [],
+            "Other": []
+        }
+        
+        for fields in all_fields:
+            school_str = fields.get("School Name", "").lower()
+            name = fields.get("Name", "Unknown")
+            
+            if "iit" in school_str:
+                inst_categories["IIT"].append(name)
+            elif "nit" in school_str:
+                inst_categories["NIT"].append(name)
+            elif "bits" in school_str:
+                inst_categories["BITS"].append(name)
+            elif "iiit" in school_str:
+                inst_categories["IIIT"].append(name)
+            elif "iisc" in school_str or "dtu" in school_str:
+                inst_categories["Other Premier"].append(name)
+            else:
+                inst_categories["Other"].append(name)
+        
+        result = {}
+        for inst, names in inst_categories.items():
+            if len(names) > 0:
+                result[inst] = {
+                    "count": len(names),
+                    "candidates": names[:10]
+                }
+        
+        return result
+    
+    def _handle_summary(self, resumes: List[Dict], query_data: Dict, query: str) -> Dict:
+        target = query_data.get("summary_target", "")
+        
+        matching_resumes = []
+        for resume in resumes:
+            if target.lower() in resume["resume"].lower() or target.lower() == "all":
+                matching_resumes.append(resume)
+                if target.lower() != "all":
+                    break
+        
+        if not matching_resumes:
+            return {
+                "query_type": "summary",
+                "result": f"No resume found for '{target}'"
+            }
+        
+        resumes_text = "\n\n---\n\n".join([r["resume"] for r in matching_resumes[:5]])
+        
+        prompt = f"""
+Based on the following resume(s), provide a concise summary addressing the user's query: "{query}"
+
+Resumes:
+{resumes_text}
+
+Provide a clear, structured summary in 3-5 sentences.
+"""
+        
+        try:
+            response = self.client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt
+            )
+            
+            return {
+                "query_type": "summary",
+                "target": target,
+                "summary": response.text.strip(),
+                "resumes_count": len(matching_resumes)
+            }
+        except Exception as e:
+            self.log(f"Error generating summary: {e}")
+            return {"query_type": "summary", "error": str(e)}
+    
+    def _handle_comparison(self, resumes: List[Dict], query_data: Dict, query: str) -> Dict:
+        targets = query_data.get("comparison_targets", [])
+        
+        comparison_resumes = []
+        for target in targets:
+            for resume in resumes:
+                if target.lower() in resume["resume"].lower():
+                    comparison_resumes.append(resume)
+                    break
+        
+        if len(comparison_resumes) < 2:
+            return {
+                "query_type": "comparison",
+                "result": "Need at least 2 resumes to compare"
+            }
+        
+        resumes_text = "\n\n---\n\n".join([r["resume"] for r in comparison_resumes])
+        
+        prompt = f"""
+Compare the following resumes based on the user's query: "{query}"
+
+Resumes to compare:
+{resumes_text}
+
+Provide a detailed comparison covering:
+1. Key similarities
+2. Key differences
+3. Strengths of each candidate
+4. Which candidate might be better for what type of role
+
+Keep the comparison clear and structured.
+"""
+        
+        try:
+            response = self.client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt
+            )
+            
+            return {
+                "query_type": "comparison",
+                "targets": targets,
+                "comparison": response.text.strip(),
+                "resumes_compared": len(comparison_resumes)
+            }
+        except Exception as e:
+            self.log(f"Error generating comparison: {e}")
+            return {"query_type": "comparison", "error": str(e)}
+    
+    def _handle_meta(self, resumes: List[Dict], query_data: Dict, query: str) -> Dict:
+        meta_query = query_data.get("meta_query", "")
+        
+        if meta_query == "count":
+            return {
+                "query_type": "meta",
+                "result": f"Total resumes in system: {len(resumes)}"
+            }
+        
+        all_fields = []
+        for resume in resumes:
+            fields = {}
+            for line in resume["resume"].split("\n"):
+                if ":" in line:
+                    key, value = line.split(":", 1)
+                    fields[key.strip()] = value.strip()
+            all_fields.append(fields)
+        
+        resumes_summary = "\n".join([r["resume"][:500] for r in resumes[:20]])
+        
+        prompt = f"""
+Based on the resume database, answer this meta query: "{query}"
+
+Sample of resumes:
+{resumes_summary}
+
+Total resumes: {len(resumes)}
+
+Provide a concise, data-driven answer.
+"""
+        
+        try:
+            response = self.client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt
+            )
+            
+            return {
+                "query_type": "meta",
+                "result": response.text.strip()
+            }
+        except Exception as e:
+            self.log(f"Error handling meta query: {e}")
+            return {"query_type": "meta", "error": str(e)}
+
+class RankingAgent(BaseAgent):
+    def __init__(self):
+        super().__init__("RankingAgent")
+    
+    def execute(self, results: Dict[int, float], top_k: int = 5) -> List[int]:
+        self.log(f"Ranking {len(results)} results")
+        sorted_results = sorted(results.items(), key=lambda x: x[1])
+        top_ids = [rid for rid, _ in sorted_results[:top_k]]
+        self.log(f"Selected top {len(top_ids)} results")
+        return top_ids
+
+class ResumeParserAgent(BaseAgent):
+    def __init__(self):
+        super().__init__("ResumeParserAgent")
+    
+    def execute(self, resume_text: str) -> Dict[str, str]:
+        fields = {}
+        for line in resume_text.split("\n"):
+            if ":" in line:
+                key, value = line.split(":", 1)
+                fields[key.strip()] = value.strip()
+        return fields
+
+class ResumeSystemOrchestrator:
+    """Main orchestrator that routes queries to appropriate agents"""
+    
+    def __init__(self, api_key: str, csv_file: str = "resumes.csv"):
+        print("\n" + "="*60)
+        print("Initializing Enhanced Universal Multi-Agent Resume System")
+        print("="*60)
+        
+        self.client = genai.Client(api_key=api_key)
+        
+        self.extraction_agent = PDFExtractionAgent()
+        self.structuring_agent = ResumeStructuringAgent(self.client)
+        self.storage_agent = StorageAgent(csv_file)
+        self.embedding_agent = EmbeddingAgent()
+        self.vector_store_agent = VectorStoreAgent(self.embedding_agent.embedding_dim)
+        
+        self.query_agent = UniversalQueryAgent(self.client)
+        self.filter_agent = AdvancedFilterAgent()
+        self.ranking_agent = RankingAgent()
+        self.parser_agent = ResumeParserAgent()
+        self.llm_agent = LLMAgent(self.client)
+        
+        print("All agents initialized successfully")
+        print("="*60 + "\n")
+    
+    def process_resume(self, file_path: str) -> Dict:
+        print("\n[ORCHESTRATOR] Starting resume processing pipeline")
+        
+        raw_text = self.extraction_agent.execute(file_path)
+        structured_text = self.structuring_agent.execute(raw_text)
+        resume_id = self.storage_agent.execute(structured_text)
+        embedding = self.embedding_agent.execute(structured_text)
+        self.vector_store_agent.execute(embedding, resume_id)
+        
+        print(f"[ORCHESTRATOR] Pipeline complete. Resume ID: {resume_id}\n")
+        
+        return {
+            "id": resume_id,
+            "resume": structured_text
+        }
+    
+    def search_resumes(self, query: str, top_k: int = None) -> Dict:
+        print("\n[ORCHESTRATOR] Starting universal search pipeline")
+        print(f"[ORCHESTRATOR] Query: {query}")
+        
+        query_data = self.query_agent.execute(query)
+        query_type = query_data.get("query_type", "semantic")
+        
+        # If top_k is None, get all results
+        # Otherwise, use query_data top_k if specified, or use the provided top_k
+        if top_k is None:
+            if query_data.get("top_k"):
+                top_k = query_data["top_k"]
+            else:
+                top_k = 10000  # Large number to return all results
+        elif query_data.get("top_k"):
+            # Query specifies a top_k (e.g., "top 3 candidates"), use that
+            top_k = query_data["top_k"]
+        
+        print(f"[ORCHESTRATOR] Detected query type: {query_type}")
+        print(f"[ORCHESTRATOR] Result limit: {top_k if top_k < 10000 else 'ALL'}")
+        
+        all_resumes = self.storage_agent.load_all_resumes()
+        
+        if query_type == "filter":
+            return self._handle_filter_query(query, query_data, all_resumes, top_k)
+        
+        elif query_type == "ranking":
+            return self._handle_ranking_query(query, query_data, all_resumes, top_k)
+        
+        elif query_type in ["summary", "comparison", "meta"]:
+            result = self.llm_agent.execute(query_type, all_resumes, query_data, query)
+            return result
+        
+        elif query_type in ["list_names", "summary_all", "summary_by_category"]:
+            result = self.llm_agent.execute(query_type, all_resumes, query_data, query)
+            return result
+        
+        else:
+            return self._handle_semantic_query(query, all_resumes, top_k)
+    
+    def _handle_filter_query(self, query: str, query_data: Dict, all_resumes: List[Dict], top_k: int) -> Dict:
+        print("[ORCHESTRATOR] Using FILTER-based search")
+        
+        filter_criteria = query_data.get("filter_criteria", {})
+        filtered_ids = self.filter_agent.execute(all_resumes, filter_criteria)
+        
+        if not filtered_ids:
+            print("[ORCHESTRATOR] No resumes matched the filter criteria")
+            return {
+                "query_type": "filter",
+                "query": query,
+                "filter_criteria": filter_criteria,
+                "top_results": [],
+                "total_matches": 0
+            }
+        
+        # Only limit if top_k is reasonable (not our large default)
+        if top_k < 10000:
+            filtered_ids = filtered_ids[:top_k]
+        
+        table_results = []
+        for row in all_resumes:
+            try:
+                rid = int(row["id"])
+                if rid in filtered_ids:
+                    fields = self.parser_agent.execute(row["resume"])
+                    table_results.append({
+                        "ID": rid,
+                        "Name": fields.get("Name", ""),
+                        "Email": fields.get("Email", ""),
+                        "Phone": fields.get("Phone", ""),
+                        "Location": fields.get("Location", ""),
+                        "Gender": fields.get("Gender", ""),
+                        "Job_Title": fields.get("Job Title", ""),
+                        "Experience": fields.get("Experience (in years)", ""),
+                        "Last_Education": fields.get("Last Education", ""),
+                        "School_Name": fields.get("School Name", ""),
+                        "Skills": fields.get("Skills", ""),
+                        "Previous_Companies": fields.get("Previous Companies", ""),
+                        "Projects": fields.get("Projects", ""),
+                        "Certifications": fields.get("Certifications", ""),
+                        "Domain_Expertise": fields.get("Domain Expertise", ""),
+                        "Tools": fields.get("Tools", ""),
+                    })
+            except Exception as e:
+                print(f"[ORCHESTRATOR] Error parsing resume {row.get('id')}: {e}")
+        
+        print(f"[ORCHESTRATOR] Filter search complete. Found {len(table_results)} results\n")
+        
+        return {
+            "query_type": "filter",
+            "query": query,
+            "filter_criteria": filter_criteria,
+            "top_results": table_results,
+            "total_matches": len(filtered_ids),
+            "showing": len(table_results)
+        }
+    
+    def _handle_ranking_query(self, query: str, query_data: Dict, all_resumes: List[Dict], top_k: int) -> Dict:
+        print("[ORCHESTRATOR] Using RANKING-based search")
+        
+        filter_criteria = query_data.get("filter_criteria", {})
+        
+        if filter_criteria:
+            filtered_ids = self.filter_agent.execute(all_resumes, filter_criteria)
+            candidate_resumes = [r for r in all_resumes if int(r["id"]) in filtered_ids]
+        else:
+            candidate_resumes = all_resumes
+        
+        if not candidate_resumes:
+            return {
+                "query_type": "ranking",
+                "query": query,
+                "top_results": [],
+                "total_candidates": 0
+            }
+        
+        query_embedding = self.embedding_agent.execute(query)
+        
+        results_dict = {}
+        for resume in candidate_resumes:
+            try:
+                rid = int(resume["id"])
+                resume_embedding = self.embedding_agent.execute(resume["resume"])
+                distance = np.linalg.norm(query_embedding - resume_embedding)
+                results_dict[rid] = float(distance)
+            except Exception as e:
+                print(f"[ORCHESTRATOR] Error processing resume {resume.get('id')}: {e}")
+        
+        # Only limit if top_k is reasonable
+        if top_k >= 10000:
+            top_k = len(results_dict)  # Return all for ranking
+        
+        top_ids = self.ranking_agent.execute(results_dict, top_k)
+        
+        table_results = []
+        for row in all_resumes:
+            try:
+                rid = int(row["id"])
+                if rid in top_ids:
+                    fields = self.parser_agent.execute(row["resume"])
+                    table_results.append({
+                        "ID": rid,
+                        "Rank": top_ids.index(rid) + 1,
+                        "Name": fields.get("Name", ""),
+                        "Email": fields.get("Email", ""),
+                        "Phone": fields.get("Phone", ""),
+                        "Location": fields.get("Location", ""),
+                        "Job_Title": fields.get("Job Title", ""),
+                        "Experience": fields.get("Experience (in years)", ""),
+                        "Last_Education": fields.get("Last Education", ""),
+                        "School_Name": fields.get("School Name", ""),
+                        "Skills": fields.get("Skills", ""),
+                        "Projects": fields.get("Projects", ""),
+                    })
+            except Exception as e:
+                print(f"[ORCHESTRATOR] Error parsing resume {row.get('id')}: {e}")
+        
+        table_results.sort(key=lambda x: x["Rank"])
+        
+        print(f"[ORCHESTRATOR] Ranking complete. Found {len(table_results)} results\n")
+        
+        return {
+            "query_type": "ranking",
+            "query": query,
+            "filter_criteria": filter_criteria,
+            "top_results": table_results,
+            "total_candidates": len(candidate_resumes),
+            "showing": len(table_results)
+        }
+    
+    def _handle_semantic_query(self, query: str, all_resumes: List[Dict], top_k: int) -> Dict:
+        print("[ORCHESTRATOR] Using SEMANTIC search")
+        
+        query_embedding = self.embedding_agent.execute(query)
+        
+        # For semantic search, if top_k is very large, limit to reasonable number
+        if top_k >= 10000:
+            top_k = min(len(all_resumes), 50)  # Limit semantic to 50 max for performance
+        
+        search_results = self.vector_store_agent.search(query_embedding, top_k)
+        
+        top_ids = [rid for rid, _ in search_results]
+        
+        table_results = []
+        for row in all_resumes:
+            try:
+                rid = int(row["id"])
+                if rid in top_ids:
+                    fields = self.parser_agent.execute(row["resume"])
+                    table_results.append({
+                        "ID": rid,
+                        "Name": fields.get("Name", ""),
+                        "Email": fields.get("Email", ""),
+                        "Phone": fields.get("Phone", ""),
+                        "Location": fields.get("Location", ""),
+                        "Job_Title": fields.get("Job Title", ""),
+                        "Experience": fields.get("Experience (in years)", ""),
+                        "Last_Education": fields.get("Last Education", ""),
+                        "School_Name": fields.get("School Name", ""),
+                        "Skills": fields.get("Skills", ""),
+                        "Projects": fields.get("Projects", ""),
+                    })
+            except Exception as e:
+                print(f"[ORCHESTRATOR] Error parsing resume {row.get('id')}: {e}")
+        
+        table_results.sort(key=lambda x: top_ids.index(x["ID"]))
+        
+        print(f"[ORCHESTRATOR] Semantic search complete. Found {len(table_results)} results\n")
+        
+        return {
+            "query_type": "semantic",
+            "query": query,
+            "top_results": table_results,
+            "showing": len(table_results)
+        }
+
+
+
+
+
+
+# FastAPI Application
+app = FastAPI(title="Enhanced Universal Multi-Agent Resume Search System")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+orchestrator = ResumeSystemOrchestrator(api_key=API_KEY)
+
+
+@app.post("/search_resume/")
+async def search_resume(query: str = Query(...), top_k: int = None):
+    """
+    Enhanced universal search endpoint supporting ALL query types with comprehensive filtering.
+    
+    By default, returns ALL matching resumes. Use top_k parameter to limit results.
+    
+    Supported Query Examples:
+    
+    FILTER QUERIES:
+    - "Show FPGA designers from Bangalore with 3+ years experience"
+    - "Find RTL engineers with experience in Vivado and Questasim"
+    - "Find candidates skilled in Python and Machine Learning from IITs"
+    - "Show candidates for Sales Manager with experience in Clean Room projects"
+    - "List engineers with Verilog + SystemVerilog + AXI protocol experience"
+    - "Find candidates with FPGA + Neural Network projects"
+    - "Any candidate from Gurgaon with 5+ years in Java backend"
+    - "Show me female candidates with VLSI background"
+    - "IIT or NIT graduates with 5+ years in Python"
+    - "Find profiles from premier institutions with Machine Learning expertise"
+    
+    RANKING QUERIES:
+    - "Which candidate best fits the RTL Design Engineer role?"
+    - "Generate top 3 profiles for FPGA Verification Engineer"
+    - "Rank candidates by relevant experience for VLSI roles"
+    - "Who's the best fit for a hardware design role?"
+    
+    COMPARISON QUERIES:
+    - "Compare Akshat Kumar and Ayushi Tripathi"
+    - "Compare candidates with FPGA vs VLSI experience"
+    
+    SUMMARY QUERIES:
+    - "Summarize Abdul Moiz's resume"
+    - "Generate summary for all resumes"
+    - "Summarize candidates by experience level: freshers, mid, senior"
+    - "Group candidates by location"
+    
+    META QUERIES:
+    - "How many resumes are in the system?"
+    - "What are the most common skills?"
+    - "Show distribution by education level"
+    
+    CONVERSATIONAL QUERIES:
+    - "Do we have profiles experienced in sales and marketing?"
+    - "Who has hands-on FPGA experience?"
+    - "Anyone with project management experience in semiconductor domain?"
+    """
+    try:
+        result = orchestrator.search_resumes(query, top_k)
+        return JSONResponse(content=result)
+    
+    except Exception as e:
+        traceback.print_exc()
+        return JSONResponse(status_code=500, content={"error": str(e)})
+
+
+@app.get("/stats")
+async def get_stats():
+    """Get comprehensive system statistics"""
+    all_resumes = orchestrator.storage_agent.load_all_resumes()
+    
+    all_fields = []
+    for resume in all_resumes:
+        fields = {}
+        for line in resume["resume"].split("\n"):
+            if ":" in line:
+                key, value = line.split(":", 1)
+                fields[key.strip()] = value.strip()
+        all_fields.append(fields)
+    
+    job_titles = {}
+    for fields in all_fields:
+        title = fields.get("Job Title", "").strip()
+        if title:
+            job_titles[title] = job_titles.get(title, 0) + 1
+    
+    institutions = {}
+    for fields in all_fields:
+        school = fields.get("School Name", "").strip()
+        if school:
+            school_lower = school.lower()
+            if "iit" in school_lower:
+                category = "IIT"
+            elif "nit" in school_lower:
+                category = "NIT"
+            elif "bits" in school_lower:
+                category = "BITS"
+            elif "iiit" in school_lower:
+                category = "IIIT"
+            elif "iisc" in school_lower:
+                category = "IISC"
+            else:
+                category = "Other"
+            
+            institutions[category] = institutions.get(category, 0) + 1
+    
+    experience_levels = {"Freshers": 0, "Junior": 0, "Mid": 0, "Senior": 0}
+    for fields in all_fields:
+        exp_str = fields.get("Experience (in years)", "")
+        match = re.search(r'(\d+(?:\.\d+)?)', exp_str)
+        if match:
+            exp_years = float(match.group(1))
+        elif "fresher" in exp_str.lower():
+            exp_years = 0
+        else:
+            continue
+        
+        if exp_years == 0:
+            experience_levels["Freshers"] += 1
+        elif exp_years <= 3:
+            experience_levels["Junior"] += 1
+        elif exp_years <= 7:
+            experience_levels["Mid"] += 1
+        else:
+            experience_levels["Senior"] += 1
     
     return {
-        "id": final_state["resume_id"],
-        "resume": final_state["structured_text"],
-        "workflow_messages": final_state["messages"]
+        "total_resumes_indexed": orchestrator.vector_store_agent.index.ntotal,
+        "total_resumes_stored": len(all_resumes),
+        "vector_dimension": orchestrator.embedding_agent.embedding_dim,
+        "available_agents": 10,
+        "unique_job_titles": len(job_titles),
+        "top_job_titles": sorted(job_titles.items(), key=lambda x: x[1], reverse=True)[:5],
+        "institution_distribution": institutions,
+        "experience_distribution": experience_levels
     }
 
-def search_resumes_with_langgraph(self, query: str, top_k: int = None) -> Dict:
-    """Search resumes using LangGraph workflow"""
-    print("\n[ORCHESTRATOR] Starting LangGraph search pipeline")
-    print(f"[ORCHESTRATOR] Query: {query}")
-    
-    initial_state = {
-        "query": query,
-        "top_k": top_k,
-        "query_data": {},
-        "query_type": "",
-        "all_resumes": [],
-        "filtered_ids": [],
-        "search_results": [],
-        "ranked_results": [],
-        "final_results": {},
-        "status": "started",
-        "error": None,
-        "messages": []
-    }
-    
-    # Execute workflow
-    final_state = self.search_workflow.invoke(initial_state)
-    
-    print(f"[ORCHESTRATOR] LangGraph search complete")
-    print(f"[ORCHESTRATOR] Status: {final_state['status']}")
-    print(f"[ORCHESTRATOR] Query Type: {final_state['query_type']}")
-    print(f"[ORCHESTRATOR] Messages: {final_state['messages']}")
-    
-    if final_state["status"] == "error":
-        raise RuntimeError(final_state["error"])
-    
-    # Add workflow metadata
-    result = final_state["final_results"]
-    result["workflow_metadata"] = {
-        "messages": final_state["messages"],
-        "query_type": final_state["query_type"]
-    }
-    
-    return result
 
-# ============================================================================
-# UPDATE ORCHESTRATOR INITIALIZATION
-# ============================================================================
 
-# Modify the ResumeSystemOrchestrator.__init__ to include:
-# At the end of __init__, add:
-# self._add_langgraph_support()
-
-# ============================================================================
-# UPDATE FASTAPI ENDPOINTS
-# ============================================================================
-
-# Add new endpoints that use LangGraph:
-
-@app.post("/upload_resume_langgraph/")
-async def upload_resume_langgraph(file: UploadFile = File(...)):
-    """Upload and process a resume PDF using LangGraph workflow"""
-    temp_file_path = None
-    try:
-        with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
-            tmp.write(await file.read())
-            temp_file_path = tmp.name
-        
-        result = orchestrator.process_resume_with_langgraph(temp_file_path)
-        
-        return JSONResponse(content=result)
-    
-    except Exception as e:
-        traceback.print_exc()
-        return JSONResponse(status_code=500, content={"error": str(e)})
-    
-    finally:
-        if temp_file_path and os.path.exists(temp_file_path):
-            os.remove(temp_file_path)
-
-@app.post("/search_resume_langgraph/")
-async def search_resume_langgraph(query: str = Query(...), top_k: int = None):
-    """Search resumes using LangGraph workflow with comprehensive filtering"""
-    try:
-        result = orchestrator.search_resumes_with_langgraph(query, top_k)
-        return JSONResponse(content=result)
-    
-    except Exception as e:
-        traceback.print_exc()
-        return JSONResponse(status_code=500, content={"error": str(e)})
-
-# ============================================================================
-# USAGE INSTRUCTIONS
-# ============================================================================
-"""
-INTEGRATION STEPS:
-
-1. Add the imports at the top of your file
-2. Add the LangGraph state classes (ResumeProcessingState, ResumeSearchState)
-3. Add the LangGraphWorkflowBuilder class
-4. Add the three new methods to ResumeSystemOrchestrator:
-   - _add_langgraph_support()
-   - process_resume_with_langgraph()
-   - search_resumes_with_langgraph()
-5. Call self._add_langgraph_support() at the end of __init__
-6. Add the two new FastAPI endpoints
-
-Your existing endpoints will continue to work as before.
-New LangGraph endpoints:
-- POST /upload_resume_langgraph/
-- POST /search_resume_langgraph/
-
-Benefits:
-- Visual workflow representation
-- Better error handling and recovery
-- State checkpointing capability
-- Easier debugging and monitoring
-- Modular and maintainable agent orchestration
-"""
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=8000)
