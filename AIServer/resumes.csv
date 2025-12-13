@@ -825,3 +825,36 @@ Projects:
 Domain Expertise: AI, NLP, LLM, Education Technology, Business Advisory, Automation
 Tools: OpenAI, LangChain, LangGraph, RAG, Tavily, n8n, Hugging Face, spaCy, Scikit-learn, TensorFlow, Keras, Leetcode, Portfolio, LinkedIn
 Soft Skills: Continuous learning, Innovation, Collaborative development, Cross-functional collaboration, Problem-solving, Passionate."
+27,"ID:
+Name: PRIYA RATHOR
+Email: rathorpriya1718@gmail.com
+Phone: +91 9528482769
+Location: 44/322/139, Beedha Nagar Bodla, Agra, 282010
+DOB:
+Gender:
+Job Title: Python Developer (Currently: Python Developer at OMR India Outsources Pvt. Ltd.)
+Experience (in years):
+    *   Python Developer Intern: May 2024 - October 2024 (6 months)
+    *   Python Developer: November 2024 - Present (ongoing)
+Previous Companies: OMR India Outsources Pvt. Ltd., TechEunoia International Pvt Ltd.
+Last Education: Masters of Computer Application (SGPA: 7.65)
+Other Education: Bachelor of Science (Mathematics)
+School Name: Dr. A.P.J. Abdul Kalam Technical University (AKTU), India (for MCA); Dr Bhimrao Ambedkar University, Agra (DBRAU), India (for B.Sc)
+Certifications:
+    *   Generative AI by Microsoft and LinkedIn
+    *   Developer Job Simulation by Accenture Nordics
+    *   MERNStack by SimpleLearn
+Skills:
+    *   **Programming Languages:** Python, JavaScript (React), HTML, CSS, SQL
+    *   **Machine Learning & Deep Learning:** Scikit-learn, TensorFlow, Keras, Transfer Learning, Fine-tuning LLMs
+    *   **AI & NLP:** OpenAI, LangChain, LangGraph, LlamaIndex, RAG, NLP, Hugging Face, spaCy, Tavily
+    *   **Databases:** MySQL, MongoDB, FAISS, ChromaDB, DataStax
+    *   **Cloud Services:** AWS (S3, EC2, RDS, Route53), Vercel, Netlify, Render
+    *   **Version Control:** Git, GitHub
+Languages:
+Projects:
+    *   **Business Doctor:** Developed an AI business advisor using LangChain, OpenAI, RAG, and embeddings for strategic business insights. Created intelligent AI agents for personalized planning, market analysis, competitive analysis, and strategy recommendations. Integrated n8n to automate workflows and data pipelines for dynamic retrieval-augmented generation. Deployed the solution on AWS with scalable infrastructure, collaborating in a 3-member team (AI, backend, frontend).
+    *   **Onscreen Marking System (INNOV JAM - AI-Based Assessment System):** Developed and integrated NLP-based AI tool to assess student answers against ideal responses using LLM workflows. Built custom PDF parsing tools for structured data extraction (questions, durations, instructions). Utilized LangChain, LangGraph, and context-aware pipelines to orchestrate modular AI logic and response evaluation. Integrated OpenAI API for dynamic generation and evaluation of subjective/objective questions. Designed AI workflows with LangGraph for conversational flow and question generation logic. Used Tavily for AI-powered retrieval and context enrichment to enhance learning evaluation. Developed logic for real-time scoring and AI-driven feedback. Ensured seamless backend-AI communication. Deployed AI services on AWS EC2, organizing scalable project architecture and collaborating with backend/frontend developers.
+Domain Expertise: Generative AI, Large Language Models (LLM), Natural Language Processing (NLP), AI-powered Education, Business Intelligence/Advisory, Data Extraction, Automated Assessments, Intelligent Systems, Backend Development.
+Tools: OpenAI, LangChain, LangGraph, LlamaIndex, RAG, Tavily, n8n, AWS (S3, EC2, RDS, Route53), Vercel, Netlify, Render, Scikit-learn, TensorFlow, Keras, Hugging Face, spaCy, MySQL, MongoDB, FAISS, ChromaDB, DataStax, Git, GitHub.
+Soft Skills: Collaboration, Innovation, Continuous Learning, Problem-solving, Modular Architecture, Streamlined Development, Cross-functional Teamwork."

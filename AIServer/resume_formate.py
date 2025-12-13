@@ -22,7 +22,7 @@ app = FastAPI()
 
 
 
-API_KEY = os.getenv("GEMINI_API_KEY") or "AIzaSyCXf--84mjTCXxq_3QOQj2nvAaBnnnQs9Q"
+API_KEY = os.getenv("GEMINI_API_KEY") or "AIzaSyBygZx5Y_FD4u3f6c6ArhF1w"
 class BaseAgent(ABC):
     def __init__(self, name: str):
         self.name = name

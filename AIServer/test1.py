@@ -1432,12 +1432,6 @@ class ResumeSystemOrchestrator:
         
         self.client = genai.Client(api_key=api_key)
         
-        self.extraction_agent = PDFExtractionAgent()
-        self.structuring_agent = ResumeStructuringAgent(self.client)
-        self.storage_agent = StorageAgent(csv_file)
-        self.embedding_agent = EmbeddingAgent()
-        self.vector_store_agent = VectorStoreAgent(self.embedding_agent.embedding_dim)
-        
         self.query_agent = UniversalQueryAgent(self.client)
         self.filter_agent = AdvancedFilterAgent()
         self.ranking_agent = RankingAgent()
@@ -1447,21 +1441,7 @@ class ResumeSystemOrchestrator:
         print("All agents initialized successfully")
         print("="*60 + "\n")
     
-    def process_resume(self, file_path: str) -> Dict:
-        print("\n[ORCHESTRATOR] Starting resume processing pipeline")
-        
-        raw_text = self.extraction_agent.execute(file_path)
-        structured_text = self.structuring_agent.execute(raw_text)
-        resume_id = self.storage_agent.execute(structured_text)
-        embedding = self.embedding_agent.execute(structured_text)
-        self.vector_store_agent.execute(embedding, resume_id)
-        
-        print(f"[ORCHESTRATOR] Pipeline complete. Resume ID: {resume_id}\n")
-        
-        return {
-            "id": resume_id,
-            "resume": structured_text
-        }
+
     
     def search_resumes(self, query: str, top_k: int = None) -> Dict:
         print("\n[ORCHESTRATOR] Starting universal search pipeline")
